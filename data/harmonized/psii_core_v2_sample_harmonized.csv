@@ -1,0 +1,4 @@
+country_name,iso3,year,wgi_control_of_corruption,wgi_rule_of_law,wgi_regulatory_quality,wgi_government_effectiveness,wgi_voice_accountability,vdem_egalitarian_democracy,vdem_political_corruption,ti_cpi,oecd_fdi_restrictiveness,unctad_export_product_concentration,unctad_export_market_concentration,unctad_import_market_concentration,vdem_freedom_expression,rsf_press_freedom
+Philippines,PHL,2024,45,47,56,52,50,0.45,0.45,34,0.15,0.22,0.35,0.40,0.68,54
+Singapore,SGP,2024,95,90,95,92,45,0.55,0.10,83,0.05,0.35,0.10,0.15,0.40,48
+Japan,JPN,2024,90,88,85,86,85,0.75,0.08,73,0.10,0.18,0.20,0.25,0.86,75

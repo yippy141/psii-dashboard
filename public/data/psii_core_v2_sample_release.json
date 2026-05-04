@@ -1,0 +1,59 @@
+{
+  "methodology_version": "PSII Core v2.0-draft",
+  "score_direction": "higher_is_more_resilient_less_structurally_susceptible",
+  "release_tag": "sample-dev",
+  "reference_year": 2024,
+  "generated_at_utc": "2026-05-04T20:22:44.387458+00:00",
+  "dimension_weights": {
+    "governance": 0.5,
+    "economic": 0.35,
+    "information": 0.15
+  },
+  "coverage": {
+    "rows_total": 3,
+    "rows_complete": 3,
+    "rows_incomplete": 0,
+    "coverage_ratio": 1.0
+  },
+  "records": [
+    {
+      "country_name": "Japan",
+      "iso3": "JPN",
+      "year": 2024,
+      "score_status": "complete",
+      "overall_score": 0.828125,
+      "dimensions": {
+        "governance": 0.8425,
+        "economic": 0.8175,
+        "information": 0.805
+      },
+      "missing_indicators": []
+    },
+    {
+      "country_name": "Singapore",
+      "iso3": "SGP",
+      "year": 2024,
+      "score_status": "complete",
+      "overall_score": 0.76225,
+      "dimensions": {
+        "governance": 0.80625,
+        "economic": 0.8375,
+        "information": 0.44
+      },
+      "missing_indicators": []
+    },
+    {
+      "country_name": "Philippines",
+      "iso3": "PHL",
+      "year": 2024,
+      "score_status": "complete",
+      "overall_score": 0.5835,
+      "dimensions": {
+        "governance": 0.48,
+        "economic": 0.72,
+        "information": 0.61
+      },
+      "missing_indicators": []
+    }
+  ]
+}
