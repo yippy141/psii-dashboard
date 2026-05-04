@@ -1,0 +1,12 @@
+{
+  "current_canonical_release": "sample-dev",
+  "releases": [
+    {
+      "tag": "sample-dev",
+      "file": "psii_core_v2_sample_release.json",
+      "status": "sample"
+    }
+  ],
+  "status": "methodology_rebuild_in_progress",
+  "message": "PSII Core v2 is being rebuilt. This dashboard currently displays clearly marked sample data for pipeline testing."
+}
