@@ -1,0 +1,124 @@
+{
+  "methodology_version": "PSII Core v2.0-draft",
+  "score_direction": "higher_is_more_resilient_less_structurally_susceptible",
+  "dimension_weights": {
+    "governance": 0.5,
+    "economic": 0.35,
+    "information": 0.15
+  },
+  "dimensions": {
+    "governance": [
+      "wgi_control_of_corruption",
+      "wgi_rule_of_law",
+      "wgi_regulatory_quality",
+      "wgi_government_effectiveness",
+      "wgi_voice_accountability",
+      "vdem_egalitarian_democracy",
+      "vdem_political_corruption",
+      "ti_cpi"
+    ],
+    "economic": [
+      "oecd_fdi_restrictiveness",
+      "unctad_export_product_concentration",
+      "unctad_export_market_concentration",
+      "unctad_import_market_concentration"
+    ],
+    "information": [
+      "vdem_freedom_expression",
+      "rsf_press_freedom"
+    ]
+  },
+  "indicators": {
+    "wgi_control_of_corruption": {
+      "transform": "scale_100",
+      "dimension": "governance",
+      "required": true,
+      "provider": "World Bank WGI"
+    },
+    "wgi_rule_of_law": {
+      "transform": "scale_100",
+      "dimension": "governance",
+      "required": true,
+      "provider": "World Bank WGI"
+    },
+    "wgi_regulatory_quality": {
+      "transform": "scale_100",
+      "dimension": "governance",
+      "required": true,
+      "provider": "World Bank WGI"
+    },
+    "wgi_government_effectiveness": {
+      "transform": "scale_100",
+      "dimension": "governance",
+      "required": true,
+      "provider": "World Bank WGI"
+    },
+    "wgi_voice_accountability": {
+      "transform": "scale_100",
+      "dimension": "governance",
+      "required": true,
+      "provider": "World Bank WGI"
+    },
+    "vdem_egalitarian_democracy": {
+      "transform": "pass_unit",
+      "dimension": "governance",
+      "required": true,
+      "provider": "V-Dem"
+    },
+    "vdem_political_corruption": {
+      "transform": "invert_unit",
+      "dimension": "governance",
+      "required": true,
+      "provider": "V-Dem"
+    },
+    "ti_cpi": {
+      "transform": "scale_100",
+      "dimension": "governance",
+      "required": true,
+      "provider": "Transparency International"
+    },
+    "oecd_fdi_restrictiveness": {
+      "transform": "invert_unit",
+      "dimension": "economic",
+      "required": true,
+      "provider": "OECD"
+    },
+    "unctad_export_product_concentration": {
+      "transform": "invert_unit",
+      "dimension": "economic",
+      "required": true,
+      "provider": "UNCTAD"
+    },
+    "unctad_export_market_concentration": {
+      "transform": "invert_unit",
+      "dimension": "economic",
+      "required": true,
+      "provider": "UNCTAD"
+    },
+    "unctad_import_market_concentration": {
+      "transform": "invert_unit",
+      "dimension": "economic",
+      "required": true,
+      "provider": "UNCTAD"
+    },
+    "vdem_freedom_expression": {
+      "transform": "pass_unit",
+      "dimension": "information",
+      "required": true,
+      "provider": "V-Dem"
+    },
+    "rsf_press_freedom": {
+      "transform": "scale_100",
+      "dimension": "information",
+      "required": true,
+      "provider": "RSF"
+    }
+  },
+  "required_key_columns": [
+    "country_name",
+    "iso3",
+    "year"
+  ],
+  "public_rounding_decimals": 6,
+  "completeness_policy": "no_hidden_imputation_complete_case_for_canonical_release"
+}
