@@ -5,10 +5,12 @@ import { CompletenessBadge } from "@/components/psii/CompletenessBadge";
 import { DimensionProgressBars } from "@/components/psii/DimensionProgressBars";
 import { NotCausalProof } from "@/components/psii/NotCausalProof";
 import { ReleaseMetadataPanel } from "@/components/psii/ReleaseMetadataPanel";
+import { RobustnessSection } from "@/components/psii/RobustnessSection";
 import { ScoreDirectionNote } from "@/components/psii/ScoreDirectionNote";
 import {
   getCountryParams,
   getCountryRecord,
+  getCountryRobustnessRecord,
   getReleaseContext,
 } from "@/lib/psii/data";
 import {
@@ -31,6 +33,7 @@ export function generateStaticParams() {
 export default async function CountryPage({ params }: CountryPageProps) {
   const { iso3 } = await params;
   const record = getCountryRecord(iso3);
+  const robustnessRecord = getCountryRobustnessRecord(iso3);
   const releaseContext = getReleaseContext();
 
   if (!record) {
@@ -138,6 +141,8 @@ export default async function CountryPage({ params }: CountryPageProps) {
           </div>
         </div>
       </section>
+
+      <RobustnessSection robustnessRecord={robustnessRecord} />
 
       <CaveatCallout />
       <ReleaseMetadataPanel releaseContext={releaseContext} />

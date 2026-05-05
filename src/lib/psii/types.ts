@@ -47,6 +47,29 @@ export type PsiiRelease = {
   records: PsiiRecord[];
 };
 
+export type PsiiRobustnessRecord = {
+  country_name: string;
+  iso3: string;
+  year: number;
+  canonical_score: number | null;
+  dimensions: DimensionScores;
+  equal_weight_score: number | null;
+  governance_heavy_score: number | null;
+  economic_heavy_score: number | null;
+  leave_one_out_min: number | null;
+  leave_one_out_max: number | null;
+};
+
+export type PsiiRobustness = {
+  methodology_version: string;
+  score_direction: ScoreDirection;
+  source_input: string;
+  generated_at_utc: string;
+  reference_years: number[];
+  sensitivity_definitions: Record<string, string>;
+  records: PsiiRobustnessRecord[];
+};
+
 export type ReleaseContext = {
   index: ReleaseIndex;
   release: PsiiRelease;

@@ -1,9 +1,17 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import type { PsiiRecord, PsiiRelease, ReleaseContext, ReleaseIndex } from "./types";
+import type {
+  PsiiRecord,
+  PsiiRelease,
+  PsiiRobustness,
+  PsiiRobustnessRecord,
+  ReleaseContext,
+  ReleaseIndex,
+} from "./types";
 
 const dataDirectory = path.join(process.cwd(), "public", "data");
 const releaseIndexPath = path.join(dataDirectory, "psii-release-index.json");
+const robustnessFileName = "psii-core-v2-release-2026-1-2024-robustness.json";
 
 function readJsonFile<T>(filePath: string): T {
   return JSON.parse(readFileSync(filePath, "utf-8")) as T;
@@ -90,4 +98,24 @@ export function getCountryParams(): Array<{ iso3: string }> {
   return getDisplayRelease().records.map((record) => ({
     iso3: record.iso3.toLowerCase(),
   }));
+}
+
+export function getRobustnessData(): PsiiRobustness | undefined {
+  try {
+    return readJsonFile<PsiiRobustness>(getReleaseFilePath(robustnessFileName));
+  } catch (error) {
+    if (error instanceof Error && "code" in error && error.code === "ENOENT") {
+      return undefined;
+    }
+
+    throw error;
+  }
+}
+
+export function getCountryRobustnessRecord(
+  iso3: string,
+): PsiiRobustnessRecord | undefined {
+  return getRobustnessData()?.records.find(
+    (record) => record.iso3.toLowerCase() === iso3.toLowerCase(),
+  );
 }
