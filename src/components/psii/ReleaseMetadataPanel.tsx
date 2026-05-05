@@ -6,15 +6,16 @@ type ReleaseMetadataPanelProps = {
 };
 
 export function ReleaseMetadataPanel({ releaseContext }: ReleaseMetadataPanelProps) {
-  const { release, activeEntry, index } = releaseContext;
+  const { release, index } = releaseContext;
   const items = [
     ["Canonical release", index.current_canonical_release ?? "None selected"],
+    ["Display release", index.current_display_release],
     ["Displayed data", release.release_tag],
     [
       "Displayed status",
       releaseContext.isSample
         ? "Provisional sample / pipeline test"
-        : activeEntry?.status ?? index.status,
+        : releaseContext.displayEntry.status,
     ],
     ["Reference year", release.reference_year?.toString() ?? "Not set"],
     ["Methodology", release.methodology_version],

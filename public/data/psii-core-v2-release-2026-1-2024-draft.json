@@ -1,0 +1,228 @@
+{
+  "methodology_version": "PSII Core v2.1-draft",
+  "score_direction": "higher_is_more_resilient_less_structurally_susceptible",
+  "release_tag": "2026.1-draft",
+  "reference_year": 2024,
+  "generated_at_utc": "2026-05-05T22:14:11.044149+00:00",
+  "dimension_weights": {
+    "governance": 0.5,
+    "economic": 0.35,
+    "information": 0.15
+  },
+  "coverage": {
+    "rows_total": 16,
+    "rows_complete": 16,
+    "rows_incomplete": 0,
+    "coverage_ratio": 1.0
+  },
+  "records": [
+    {
+      "country_name": "Germany",
+      "iso3": "DEU",
+      "year": 2024,
+      "score_status": "complete",
+      "overall_score": 0.875029,
+      "dimensions": {
+        "governance": 0.827768,
+        "economic": 0.940736,
+        "information": 0.87925
+      },
+      "missing_indicators": []
+    },
+    {
+      "country_name": "United Kingdom",
+      "iso3": "GBR",
+      "year": 2024,
+      "score_status": "complete",
+      "overall_score": 0.839502,
+      "dimensions": {
+        "governance": 0.780157,
+        "economic": 0.918944,
+        "information": 0.85195
+      },
+      "missing_indicators": []
+    },
+    {
+      "country_name": "Japan",
+      "iso3": "JPN",
+      "year": 2024,
+      "score_status": "complete",
+      "overall_score": 0.827574,
+      "dimensions": {
+        "governance": 0.804572,
+        "economic": 0.897879,
+        "information": 0.7402
+      },
+      "missing_indicators": []
+    },
+    {
+      "country_name": "Australia",
+      "iso3": "AUS",
+      "year": 2024,
+      "score_status": "complete",
+      "overall_score": 0.820117,
+      "dimensions": {
+        "governance": 0.832343,
+        "economic": 0.795308,
+        "information": 0.83725
+      },
+      "missing_indicators": []
+    },
+    {
+      "country_name": "United States",
+      "iso3": "USA",
+      "year": 2024,
+      "score_status": "complete",
+      "overall_score": 0.808068,
+      "dimensions": {
+        "governance": 0.738529,
+        "economic": 0.919679,
+        "information": 0.779435
+      },
+      "missing_indicators": []
+    },
+    {
+      "country_name": "Singapore",
+      "iso3": "SGP",
+      "year": 2024,
+      "score_status": "complete",
+      "overall_score": 0.738717,
+      "dimensions": {
+        "governance": 0.784704,
+        "economic": 0.816944,
+        "information": 0.4029
+      },
+      "missing_indicators": []
+    },
+    {
+      "country_name": "Brazil",
+      "iso3": "BRA",
+      "year": 2024,
+      "score_status": "complete",
+      "overall_score": 0.676716,
+      "dimensions": {
+        "governance": 0.494443,
+        "economic": 0.892628,
+        "information": 0.7805
+      },
+      "missing_indicators": []
+    },
+    {
+      "country_name": "Malaysia",
+      "iso3": "MYS",
+      "year": 2024,
+      "score_status": "complete",
+      "overall_score": 0.63796,
+      "dimensions": {
+        "governance": 0.582002,
+        "economic": 0.744048,
+        "information": 0.57695
+      },
+      "missing_indicators": []
+    },
+    {
+      "country_name": "Thailand",
+      "iso3": "THA",
+      "year": 2024,
+      "score_status": "complete",
+      "overall_score": 0.600199,
+      "dimensions": {
+        "governance": 0.430625,
+        "economic": 0.853419,
+        "information": 0.5746
+      },
+      "missing_indicators": []
+    },
+    {
+      "country_name": "Indonesia",
+      "iso3": "IDN",
+      "year": 2024,
+      "score_status": "complete",
+      "overall_score": 0.599708,
+      "dimensions": {
+        "governance": 0.432481,
+        "economic": 0.842271,
+        "information": 0.59115
+      },
+      "missing_indicators": []
+    },
+    {
+      "country_name": "Mexico",
+      "iso3": "MEX",
+      "year": 2024,
+      "score_status": "complete",
+      "overall_score": 0.582461,
+      "dimensions": {
+        "governance": 0.388979,
+        "economic": 0.872668,
+        "information": 0.55025
+      },
+      "missing_indicators": []
+    },
+    {
+      "country_name": "India",
+      "iso3": "IND",
+      "year": 2024,
+      "score_status": "complete",
+      "overall_score": 0.57066,
+      "dimensions": {
+        "governance": 0.445237,
+        "economic": 0.821563,
+        "information": 0.4033
+      },
+      "missing_indicators": []
+    },
+    {
+      "country_name": "Philippines",
+      "iso3": "PHL",
+      "year": 2024,
+      "score_status": "complete",
+      "overall_score": 0.541857,
+      "dimensions": {
+        "governance": 0.388702,
+        "economic": 0.741794,
+        "information": 0.58585
+      },
+      "missing_indicators": []
+    },
+    {
+      "country_name": "Vietnam",
+      "iso3": "VNM",
+      "year": 2024,
+      "score_status": "complete",
+      "overall_score": 0.526488,
+      "dimensions": {
+        "governance": 0.426811,
+        "economic": 0.826507,
+        "information": 0.1587
+      },
+      "missing_indicators": []
+    },
+    {
+      "country_name": "China",
+      "iso3": "CHN",
+      "year": 2024,
+      "score_status": "complete",
+      "overall_score": 0.522034,
+      "dimensions": {
+        "governance": 0.428819,
+        "economic": 0.838,
+        "information": 0.0955
+      },
+      "missing_indicators": []
+    },
+    {
+      "country_name": "Cambodia",
+      "iso3": "KHM",
+      "year": 2024,
+      "score_status": "complete",
+      "overall_score": 0.471422,
+      "dimensions": {
+        "governance": 0.273416,
+        "economic": 0.861224,
+        "information": 0.2219
+      },
+      "missing_indicators": []
+    }
+  ]
+}

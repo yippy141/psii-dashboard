@@ -1,6 +1,8 @@
 {
-  "methodology_version": "PSII Core v2.0-draft",
+  "methodology_version": "PSII Core v2.1-draft",
   "score_direction": "higher_is_more_resilient_less_structurally_susceptible",
+  "display_rounding_decimals": 3,
+  "export_rounding_decimals": 6,
   "dimension_weights": {
     "governance": 0.5,
     "economic": 0.35,
@@ -20,8 +22,7 @@
     "economic": [
       "oecd_fdi_restrictiveness",
       "unctad_export_product_concentration",
-      "unctad_export_market_concentration",
-      "unctad_import_market_concentration"
+      "unctad_import_product_concentration"
     ],
     "information": [
       "vdem_freedom_expression",
@@ -89,13 +90,7 @@
       "required": true,
       "provider": "UNCTAD"
     },
-    "unctad_export_market_concentration": {
-      "transform": "invert_unit",
-      "dimension": "economic",
-      "required": true,
-      "provider": "UNCTAD"
-    },
-    "unctad_import_market_concentration": {
+    "unctad_import_product_concentration": {
       "transform": "invert_unit",
       "dimension": "economic",
       "required": true,
@@ -119,7 +114,5 @@
     "iso3",
     "year"
   ],
-  "display_rounding_decimals": 3,
-  "export_rounding_decimals": 6,
   "completeness_policy": "no_hidden_imputation_complete_case_for_canonical_release"
 }

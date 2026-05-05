@@ -98,9 +98,9 @@ def test_complete_data_still_computes_overall_score(config: dict) -> None:
     result = results[0]
     assert result.score_status == "complete"
     assert result.governance == pytest.approx(0.6625)
-    assert result.economic == pytest.approx(0.75)
+    assert result.economic == pytest.approx(0.7666666666666666)
     assert result.information == pytest.approx(0.675)
-    assert result.overall_score == pytest.approx(0.695)
+    assert result.overall_score == pytest.approx(0.7008333333333333)
     assert result.missing_indicators == []
 
 

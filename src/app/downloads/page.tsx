@@ -7,7 +7,7 @@ import type { DimensionKey } from "@/lib/psii/types";
 
 export default function DownloadsPage() {
   const releaseContext = getReleaseContext();
-  const { release, index, activeEntry } = releaseContext;
+  const { release, index, displayEntry } = releaseContext;
 
   return (
     <div className="mx-auto grid max-w-7xl gap-6 px-5 py-10 sm:px-6 lg:px-8">
@@ -28,7 +28,7 @@ export default function DownloadsPage() {
           Sample Data / Pipeline Test
         </p>
         <p className="mt-2 text-sm leading-6">
-          The displayed release is provisional sample data only. It is present strictly for pipeline and interface testing, even if the release index has no canonical release selected.
+          The displayed release is provisional draft data while no canonical release is selected. The app resolves this file through current_display_release in the release index.
         </p>
       </div>
 
@@ -57,18 +57,18 @@ export default function DownloadsPage() {
         </a>
 
         <a
-          href="/data/psii_core_v2_sample_release.json"
+          href={`/data/${displayEntry.file}`}
           download
           className="border border-slate-200 bg-white p-5 transition hover:border-slate-400"
         >
           <h2 className="text-base font-semibold text-slate-950">
-            Sample release JSON
+            Display release JSON
           </h2>
           <p className="mt-2 text-sm leading-6 text-slate-700">
-            Contains sample country records, dimension weights, coverage, and methodology metadata.
+            Contains the currently displayed country records, dimension weights, coverage, and methodology metadata.
           </p>
           <p className="mt-4 text-sm font-semibold text-teal-700">
-            public/data/psii_core_v2_sample_release.json
+            public/data/{displayEntry.file}
           </p>
         </a>
       </section>
@@ -88,12 +88,20 @@ export default function DownloadsPage() {
           </div>
           <div>
             <dt className="text-xs font-semibold uppercase text-slate-500">
+              Display release
+            </dt>
+            <dd className="mt-1 text-sm font-medium text-slate-900">
+              {index.current_display_release}
+            </dd>
+          </div>
+          <div>
+            <dt className="text-xs font-semibold uppercase text-slate-500">
               Displayed release status
             </dt>
             <dd className="mt-1 text-sm font-medium text-slate-900">
               {releaseContext.isSample
                 ? "Provisional sample / pipeline test"
-                : activeEntry?.status ?? "Not found"}
+                : displayEntry.status}
             </dd>
           </div>
           <div>

@@ -1,2 +1,2 @@
-country_name,iso3,year,wgi_control_of_corruption,wgi_rule_of_law,wgi_regulatory_quality,wgi_government_effectiveness,wgi_voice_accountability,vdem_egalitarian_democracy,vdem_political_corruption,oecd_fdi_restrictiveness,unctad_export_product_concentration,unctad_export_market_concentration,unctad_import_market_concentration,vdem_freedom_expression,rsf_press_freedom
-Fixture Missing Column,MCL,2024,80,70,60,50,40,0.6,0.2,0.1,0.2,0.3,0.4,0.7,65
+country_name,iso3,year,wgi_control_of_corruption,wgi_rule_of_law,wgi_regulatory_quality,wgi_government_effectiveness,wgi_voice_accountability,vdem_egalitarian_democracy,vdem_political_corruption,oecd_fdi_restrictiveness,unctad_export_product_concentration,unctad_import_product_concentration,vdem_freedom_expression,rsf_press_freedom
+Fixture Missing Column,MCL,2024,80,70,60,50,40,0.6,0.2,0.1,0.2,0.4,0.7,65

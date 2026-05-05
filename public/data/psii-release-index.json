@@ -1,6 +1,12 @@
 {
-  "current_canonical_release": "sample-dev",
+  "current_canonical_release": null,
+  "current_display_release": "2026.1-draft",
   "releases": [
+    {
+      "tag": "2026.1-draft",
+      "file": "psii-core-v2-release-2026-1-2024-draft.json",
+      "status": "draft"
+    },
     {
       "tag": "sample-dev",
       "file": "psii_core_v2_sample_release.json",
@@ -8,5 +14,5 @@
     }
   ],
   "status": "methodology_rebuild_in_progress",
-  "message": "PSII Core v2 is being rebuilt. This dashboard currently displays clearly marked sample data for pipeline testing."
+  "message": "PSII Core v2 is being rebuilt as an annual structural index. The data displayed is a provisional draft, not a finalized canonical release."
 }

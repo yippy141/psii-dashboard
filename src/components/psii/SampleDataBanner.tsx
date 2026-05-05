@@ -7,7 +7,7 @@ type SampleDataBannerProps = {
 export function SampleDataBanner({ releaseContext }: SampleDataBannerProps) {
   const label = releaseContext.isSample
     ? "Sample Data / Pipeline Test"
-    : "Canonical Release Data";
+    : "Provisional Display Release";
 
   return (
     <section
@@ -19,7 +19,7 @@ export function SampleDataBanner({ releaseContext }: SampleDataBannerProps) {
           <p className="text-sm font-bold uppercase">{label}</p>
           <p className="mt-1 max-w-4xl text-sm leading-6">
             {releaseContext.index.current_canonical_release === null
-              ? "No canonical PSII Core v2 release is currently selected. The dashboard is showing provisional sample data strictly for pipeline and interface testing."
+              ? "No canonical PSII Core v2 release is currently selected. The dashboard is showing the release selected by current_display_release as provisional draft data."
               : releaseContext.index.message}
           </p>
         </div>

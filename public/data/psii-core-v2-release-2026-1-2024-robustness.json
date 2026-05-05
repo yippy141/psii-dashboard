@@ -1,0 +1,274 @@
+{
+  "methodology_version": "PSII Core v2.1-draft",
+  "score_direction": "higher_is_more_resilient_less_structurally_susceptible",
+  "source_input": "data/harmonized/psii_core_v2_harmonized_2024_draft.csv",
+  "generated_at_utc": "2026-05-05T22:39:11.384371+00:00",
+  "reference_years": [
+    2024
+  ],
+  "sensitivity_definitions": {
+    "equal_weight_score": "Governance, economic, and information dimensions weighted equally.",
+    "governance_heavy_score": "Governance 70%, economic 15%, information 15%.",
+    "economic_heavy_score": "Governance 25%, economic 60%, information 15%.",
+    "leave_one_out_min": "Lowest canonical-weight score when any single core indicator is dropped.",
+    "leave_one_out_max": "Highest canonical-weight score when any single core indicator is dropped."
+  },
+  "records": [
+    {
+      "country_name": "Australia",
+      "iso3": "AUS",
+      "year": 2024,
+      "canonical_score": 0.820117,
+      "dimensions": {
+        "governance": 0.832343,
+        "economic": 0.795308,
+        "information": 0.83725
+      },
+      "equal_weight_score": 0.821634,
+      "governance_heavy_score": 0.827524,
+      "economic_heavy_score": 0.810858,
+      "leave_one_out_min": 0.804246,
+      "leave_one_out_max": 0.837846
+    },
+    {
+      "country_name": "Brazil",
+      "iso3": "BRA",
+      "year": 2024,
+      "canonical_score": 0.676716,
+      "dimensions": {
+        "governance": 0.494443,
+        "economic": 0.892628,
+        "information": 0.7805
+      },
+      "equal_weight_score": 0.722523,
+      "governance_heavy_score": 0.597079,
+      "economic_heavy_score": 0.776262,
+      "leave_one_out_min": 0.655341,
+      "leave_one_out_max": 0.698091
+    },
+    {
+      "country_name": "Cambodia",
+      "iso3": "KHM",
+      "year": 2024,
+      "canonical_score": 0.471422,
+      "dimensions": {
+        "governance": 0.273416,
+        "economic": 0.861224,
+        "information": 0.2219
+      },
+      "equal_weight_score": 0.45218,
+      "governance_heavy_score": 0.35386,
+      "economic_heavy_score": 0.618374,
+      "leave_one_out_min": 0.458356,
+      "leave_one_out_max": 0.485023
+    },
+    {
+      "country_name": "China",
+      "iso3": "CHN",
+      "year": 2024,
+      "canonical_score": 0.522034,
+      "dimensions": {
+        "governance": 0.428819,
+        "economic": 0.838,
+        "information": 0.0955
+      },
+      "equal_weight_score": 0.454106,
+      "governance_heavy_score": 0.440198,
+      "economic_heavy_score": 0.62433,
+      "leave_one_out_min": 0.503551,
+      "leave_one_out_max": 0.54695
+    },
+    {
+      "country_name": "Germany",
+      "iso3": "DEU",
+      "year": 2024,
+      "canonical_score": 0.875029,
+      "dimensions": {
+        "governance": 0.827768,
+        "economic": 0.940736,
+        "information": 0.87925
+      },
+      "equal_weight_score": 0.882585,
+      "governance_heavy_score": 0.852435,
+      "economic_heavy_score": 0.903271,
+      "leave_one_out_min": 0.864441,
+      "leave_one_out_max": 0.881633
+    },
+    {
+      "country_name": "India",
+      "iso3": "IND",
+      "year": 2024,
+      "canonical_score": 0.57066,
+      "dimensions": {
+        "governance": 0.445237,
+        "economic": 0.821563,
+        "information": 0.4033
+      },
+      "equal_weight_score": 0.5567,
+      "governance_heavy_score": 0.495395,
+      "economic_heavy_score": 0.664742,
+      "leave_one_out_min": 0.559605,
+      "leave_one_out_max": 0.588106
+    },
+    {
+      "country_name": "Indonesia",
+      "iso3": "IDN",
+      "year": 2024,
+      "canonical_score": 0.599708,
+      "dimensions": {
+        "governance": 0.432481,
+        "economic": 0.842271,
+        "information": 0.59115
+      },
+      "equal_weight_score": 0.621968,
+      "governance_heavy_score": 0.51775,
+      "economic_heavy_score": 0.702156,
+      "leave_one_out_min": 0.577231,
+      "leave_one_out_max": 0.622186
+    },
+    {
+      "country_name": "Japan",
+      "iso3": "JPN",
+      "year": 2024,
+      "canonical_score": 0.827574,
+      "dimensions": {
+        "governance": 0.804572,
+        "economic": 0.897879,
+        "information": 0.7402
+      },
+      "equal_weight_score": 0.814217,
+      "governance_heavy_score": 0.808913,
+      "economic_heavy_score": 0.850901,
+      "leave_one_out_min": 0.811254,
+      "leave_one_out_max": 0.843894
+    },
+    {
+      "country_name": "Malaysia",
+      "iso3": "MYS",
+      "year": 2024,
+      "canonical_score": 0.63796,
+      "dimensions": {
+        "governance": 0.582002,
+        "economic": 0.744048,
+        "information": 0.57695
+      },
+      "equal_weight_score": 0.634333,
+      "governance_heavy_score": 0.605551,
+      "economic_heavy_score": 0.678472,
+      "leave_one_out_min": 0.625544,
+      "leave_one_out_max": 0.652675
+    },
+    {
+      "country_name": "Mexico",
+      "iso3": "MEX",
+      "year": 2024,
+      "canonical_score": 0.582461,
+      "dimensions": {
+        "governance": 0.388979,
+        "economic": 0.872668,
+        "information": 0.55025
+      },
+      "equal_weight_score": 0.603966,
+      "governance_heavy_score": 0.485723,
+      "economic_heavy_score": 0.703383,
+      "leave_one_out_min": 0.568248,
+      "leave_one_out_max": 0.596673
+    },
+    {
+      "country_name": "Philippines",
+      "iso3": "PHL",
+      "year": 2024,
+      "canonical_score": 0.541857,
+      "dimensions": {
+        "governance": 0.388702,
+        "economic": 0.741794,
+        "information": 0.58585
+      },
+      "equal_weight_score": 0.572116,
+      "governance_heavy_score": 0.471238,
+      "economic_heavy_score": 0.63013,
+      "leave_one_out_min": 0.516271,
+      "leave_one_out_max": 0.559079
+    },
+    {
+      "country_name": "Singapore",
+      "iso3": "SGP",
+      "year": 2024,
+      "canonical_score": 0.738717,
+      "dimensions": {
+        "governance": 0.784704,
+        "economic": 0.816944,
+        "information": 0.4029
+      },
+      "equal_weight_score": 0.668183,
+      "governance_heavy_score": 0.73227,
+      "economic_heavy_score": 0.746777,
+      "leave_one_out_min": 0.718087,
+      "leave_one_out_max": 0.769053
+    },
+    {
+      "country_name": "Thailand",
+      "iso3": "THA",
+      "year": 2024,
+      "canonical_score": 0.600199,
+      "dimensions": {
+        "governance": 0.430625,
+        "economic": 0.853419,
+        "information": 0.5746
+      },
+      "equal_weight_score": 0.619548,
+      "governance_heavy_score": 0.515641,
+      "economic_heavy_score": 0.705898,
+      "leave_one_out_min": 0.588548,
+      "leave_one_out_max": 0.616503
+    },
+    {
+      "country_name": "United Kingdom",
+      "iso3": "GBR",
+      "year": 2024,
+      "canonical_score": 0.839502,
+      "dimensions": {
+        "governance": 0.780157,
+        "economic": 0.918944,
+        "information": 0.85195
+      },
+      "equal_weight_score": 0.85035,
+      "governance_heavy_score": 0.811744,
+      "economic_heavy_score": 0.874198,
+      "leave_one_out_min": 0.825346,
+      "leave_one_out_max": 0.849817
+    },
+    {
+      "country_name": "United States",
+      "iso3": "USA",
+      "year": 2024,
+      "canonical_score": 0.808068,
+      "dimensions": {
+        "governance": 0.738529,
+        "economic": 0.919679,
+        "information": 0.779435
+      },
+      "equal_weight_score": 0.812548,
+      "governance_heavy_score": 0.771838,
+      "economic_heavy_score": 0.853355,
+      "leave_one_out_min": 0.789383,
+      "leave_one_out_max": 0.826752
+    },
+    {
+      "country_name": "Vietnam",
+      "iso3": "VNM",
+      "year": 2024,
+      "canonical_score": 0.526488,
+      "dimensions": {
+        "governance": 0.426811,
+        "economic": 0.826507,
+        "information": 0.1587
+      },
+      "equal_weight_score": 0.470672,
+      "governance_heavy_score": 0.446548,
+      "economic_heavy_score": 0.626412,
+      "leave_one_out_min": 0.520144,
+      "leave_one_out_max": 0.544117
+    }
+  ]
+}

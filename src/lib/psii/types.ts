@@ -11,6 +11,7 @@ export type ReleaseIndexEntry = {
 
 export type ReleaseIndex = {
   current_canonical_release: string | null;
+  current_display_release: string;
   releases: ReleaseIndexEntry[];
   status: string;
   message: string;
@@ -49,6 +50,6 @@ export type PsiiRelease = {
 export type ReleaseContext = {
   index: ReleaseIndex;
   release: PsiiRelease;
-  activeEntry: ReleaseIndexEntry | undefined;
+  displayEntry: ReleaseIndexEntry;
   isSample: boolean;
 };
