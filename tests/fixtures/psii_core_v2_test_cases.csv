@@ -1,0 +1,7 @@
+case,country_name,iso3,year,wgi_control_of_corruption,wgi_rule_of_law,wgi_regulatory_quality,wgi_government_effectiveness,wgi_voice_accountability,vdem_egalitarian_democracy,vdem_political_corruption,ti_cpi,oecd_fdi_restrictiveness,unctad_export_product_concentration,unctad_export_market_concentration,unctad_import_market_concentration,vdem_freedom_expression,rsf_press_freedom
+complete,Fixture Complete,TST,2024,80,70,60,50,40,0.6,0.2,90,0.1,0.2,0.3,0.4,0.7,65
+duplicate_a,Fixture Duplicate,DUP,2024,80,70,60,50,40,0.6,0.2,90,0.1,0.2,0.3,0.4,0.7,65
+duplicate_b,Fixture Duplicate Again,DUP,2024,82,72,62,52,42,0.62,0.22,92,0.12,0.22,0.32,0.42,0.72,67
+bad_iso,Fixture Bad ISO,BAD4,2024,80,70,60,50,40,0.6,0.2,90,0.1,0.2,0.3,0.4,0.7,65
+out_of_range,Fixture Out Of Range,OOR,2024,80,70,60,50,40,0.6,0.2,101,0.1,0.2,0.3,0.4,0.7,65
+partial_missing,Fixture Partial Missing,MIS,2024,80,70,60,50,40,0.6,0.2,90,,0.2,0.3,0.4,0.7,65

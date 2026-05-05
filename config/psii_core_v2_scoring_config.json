@@ -119,6 +119,7 @@
     "iso3",
     "year"
   ],
-  "public_rounding_decimals": 6,
+  "display_rounding_decimals": 3,
+  "export_rounding_decimals": 6,
   "completeness_policy": "no_hidden_imputation_complete_case_for_canonical_release"
 }

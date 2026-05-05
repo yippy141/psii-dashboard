@@ -99,6 +99,21 @@ def load_json(path: Path) -> Dict[str, Any]:
         return json.load(handle)
 
 
+def get_display_rounding_decimals(config: Dict[str, Any]) -> int:
+    """Return UI-oriented display precision for consumers that need it."""
+    return int(config.get("display_rounding_decimals", 3))
+
+
+def get_export_rounding_decimals(config: Dict[str, Any]) -> int:
+    """Return public export precision, keeping legacy configs compatible."""
+    return int(
+        config.get(
+            "export_rounding_decimals",
+            config.get("public_rounding_decimals", 6),
+        )
+    )
+
+
 def normalize_value(raw: float, transform: str, indicator_name: str) -> float:
     """Normalize a raw value to a resilience-oriented 0-1 scale."""
     if raw is None or (isinstance(raw, float) and math.isnan(raw)):
@@ -163,6 +178,21 @@ def find_missing_indicators(row: pd.Series, indicator_names: List[str]) -> List[
     return missing
 
 
+def validate_present_indicator_values(
+    row: pd.Series,
+    indicator_names: List[str],
+    indicator_specs: Dict[str, Dict[str, Any]],
+) -> None:
+    """Validate ranges for non-missing indicators without imputing missing ones."""
+    for name in indicator_names:
+        value = row[name]
+        if pd.isna(value):
+            continue
+
+        transform = indicator_specs[name]["transform"]
+        normalize_value(float(value), transform, name)
+
+
 def compute_dimension(
     row: pd.Series,
     indicator_names: List[str],
@@ -196,44 +226,43 @@ def compute_results(
 
     for _, row in df.iterrows():
         missing = find_missing_indicators(row, all_indicator_names)
+        validate_present_indicator_values(row, all_indicator_names, indicator_specs)
+
+        dimension_scores: Dict[str, Optional[float]] = {}
+        for dimension_name, indicator_names in dimension_map.items():
+            dimension_missing = find_missing_indicators(row, indicator_names)
+            if dimension_missing:
+                dimension_scores[dimension_name] = None
+                continue
+
+            dimension_scores[dimension_name] = compute_dimension(
+                row,
+                indicator_names,
+                indicator_specs,
+            )
 
         if missing:
-            results.append(
-                RecordResult(
-                    country_name=str(row["country_name"]),
-                    iso3=str(row["iso3"]),
-                    year=int(row["year"]),
-                    score_status="incomplete",
-                    overall_score=None,
-                    governance=None,
-                    economic=None,
-                    information=None,
-                    missing_indicators=missing,
-                )
+            score_status = "incomplete"
+            overall = None
+        else:
+            score_status = "complete"
+            overall = (
+                weights["governance"] * dimension_scores["governance"]
+                + weights["economic"] * dimension_scores["economic"]
+                + weights["information"] * dimension_scores["information"]
             )
-            continue
-
-        governance = compute_dimension(row, dimension_map["governance"], indicator_specs)
-        economic = compute_dimension(row, dimension_map["economic"], indicator_specs)
-        information = compute_dimension(row, dimension_map["information"], indicator_specs)
-
-        overall = (
-            weights["governance"] * governance
-            + weights["economic"] * economic
-            + weights["information"] * information
-        )
 
         results.append(
             RecordResult(
                 country_name=str(row["country_name"]),
                 iso3=str(row["iso3"]),
                 year=int(row["year"]),
-                score_status="complete",
+                score_status=score_status,
                 overall_score=overall,
-                governance=governance,
-                economic=economic,
-                information=information,
-                missing_indicators=[],
+                governance=dimension_scores["governance"],
+                economic=dimension_scores["economic"],
+                information=dimension_scores["information"],
+                missing_indicators=missing,
             )
         )
 
@@ -253,7 +282,7 @@ def build_output_payload(
     release_tag: str,
     reference_year: Optional[int],
 ) -> Dict[str, Any]:
-    decimals = int(config.get("public_rounding_decimals", 6))
+    decimals = get_export_rounding_decimals(config)
     total = len(results)
     complete = sum(1 for result in results if result.score_status == "complete")
     incomplete = total - complete
@@ -283,7 +312,7 @@ def write_outputs(
     release_tag: str,
     reference_year: Optional[int],
 ) -> None:
-    decimals = int(config.get("public_rounding_decimals", 6))
+    decimals = get_export_rounding_decimals(config)
     payload = build_output_payload(results, config, release_tag, reference_year)
 
     with output_json.open("w", encoding="utf-8") as handle:
