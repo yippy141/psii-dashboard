@@ -1,0 +1,2430 @@
+This file is a merged representation of the entire codebase, combined into a single document by Repomix.
+
+<file_summary>
+This section contains a summary of this file.
+
+<purpose>
+This file contains a packed representation of the entire repository's contents.
+It is designed to be easily consumable by AI systems for analysis, code review,
+or other automated processes.
+</purpose>
+
+<file_format>
+The content is organized as follows:
+1. This summary section
+2. Repository information
+3. Directory structure
+4. Repository files (if enabled)
+5. Multiple file entries, each consisting of:
+  - File path as an attribute
+  - Full contents of the file
+</file_format>
+
+<usage_guidelines>
+- This file should be treated as read-only. Any changes should be made to the
+  original repository files, not this packed version.
+- When processing this file, use the file path to distinguish
+  between different files in the repository.
+- Be aware that this file may contain sensitive information. Handle it with
+  the same level of security as you would the original repository.
+</usage_guidelines>
+
+<notes>
+- Some files may have been excluded based on .gitignore rules and Repomix's configuration
+- Binary files are not included in this packed representation. Please refer to the Repository Structure section for a complete list of file paths, including binary files
+- Files matching patterns in .gitignore are excluded
+- Files matching default ignore patterns are excluded
+- Files are sorted by Git change count (files with more changes are at the bottom)
+</notes>
+
+</file_summary>
+
+<directory_structure>
+config/
+  psii_core_v2_scoring_config.json
+data/
+  harmonized/
+    psii_core_v2_sample_harmonized.csv
+  processed/
+    psii_core_v2_sample_scores.csv
+docs/
+  psii_core_v2_methodology_charter 1.md
+  psii_core_v2_qa_redteam_checklist.md
+  psii_v2_next_actions.md
+plans/
+  PSII_TASK_1_SOURCE_OF_TRUTH.md
+public/
+  data/
+    psii_core_v2_sample_release.json
+    psii-release-index.json
+  file.svg
+  globe.svg
+  next.svg
+  vercel.svg
+  window.svg
+scripts/
+  psii_core_v2_pipeline.py
+src/
+  app/
+    countries/
+      [iso3]/
+        page.tsx
+    data/
+      page.tsx
+    explorer/
+      page.tsx
+    methodology/
+      page.tsx
+    favicon.ico
+    globals.css
+    layout.tsx
+    page.tsx
+  components/
+    psii/
+      CaveatCallout.tsx
+      CompletenessBadge.tsx
+      DimensionBreakdownPlot.tsx
+      ReleaseMetadataPanel.tsx
+      SampleDataBanner.tsx
+      ScoreDirectionNote.tsx
+      SiteShell.tsx
+      VersionSeparationNotice.tsx
+  lib/
+    psii/
+      data.ts
+      format.ts
+      types.ts
+  types/
+    plotly-basic.d.ts
+.gitignore
+AGENTS.md
+CLAUDE.md
+eslint.config.mjs
+next.config.ts
+package.json
+postcss.config.mjs
+README.md
+tsconfig.json
+</directory_structure>
+
+<files>
+This section contains the contents of the repository's files.
+
+<file path="src/app/countries/[iso3]/page.tsx">
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { CaveatCallout } from "@/components/psii/CaveatCallout";
+import { CompletenessBadge } from "@/components/psii/CompletenessBadge";
+import { DimensionBreakdownPlot } from "@/components/psii/DimensionBreakdownPlot";
+import { ReleaseMetadataPanel } from "@/components/psii/ReleaseMetadataPanel";
+import { ScoreDirectionNote } from "@/components/psii/ScoreDirectionNote";
+import {
+  getCountryParams,
+  getCountryRecord,
+  getReleaseContext,
+} from "@/lib/psii/data";
+import {
+  dimensionLabels,
+  formatIndicatorName,
+  formatScore,
+} from "@/lib/psii/format";
+import type { DimensionKey } from "@/lib/psii/types";
+
+type CountryPageProps = {
+  params: Promise<{ iso3: string }>;
+};
+
+const dimensions = ["governance", "economic", "information"] as DimensionKey[];
+
+export function generateStaticParams() {
+  return getCountryParams();
+}
+
+export default async function CountryPage({ params }: CountryPageProps) {
+  const { iso3 } = await params;
+  const record = getCountryRecord(iso3);
+  const releaseContext = getReleaseContext();
+
+  if (!record) {
+    notFound();
+  }
+
+  const hasCompleteDimensions = dimensions.every(
+    (dimension) => record.dimensions[dimension] !== null,
+  );
+
+  return (
+    <div className="mx-auto grid max-w-7xl gap-6 px-5 py-10 sm:px-6 lg:px-8">
+      <Link
+        href="/explorer"
+        className="text-sm font-semibold text-slate-600 underline decoration-slate-300 underline-offset-4 hover:text-slate-950 hover:decoration-slate-950"
+      >
+        Back to explorer
+      </Link>
+
+      <header className="border border-slate-200 bg-white p-6">
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
+          <div>
+            <p className="text-sm font-semibold uppercase text-teal-700">
+              Country card
+            </p>
+            <h1 className="mt-3 text-4xl font-semibold text-slate-950">
+              {record.country_name}
+            </h1>
+            <p className="mt-2 text-sm font-semibold uppercase text-slate-500">
+              {record.iso3} / Reference year {record.year}
+            </p>
+          </div>
+          <div className="min-w-48 border border-slate-200 bg-slate-50 p-4">
+            <p className="text-xs font-semibold uppercase text-slate-500">
+              Overall score
+            </p>
+            <p className="mt-2 text-4xl font-semibold text-slate-950">
+              {formatScore(record.overall_score)}
+            </p>
+            <div className="mt-3">
+              <CompletenessBadge status={record.score_status} />
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div className="border-2 border-amber-400 bg-amber-100 p-5 text-amber-950">
+        <p className="text-sm font-bold uppercase">
+          Sample Data / Pipeline Test
+        </p>
+        <p className="mt-2 text-sm leading-6">
+          This country card uses sample release data for interface testing. Do not cite this score as a canonical PSII result.
+        </p>
+      </div>
+
+      <div className="grid gap-4 lg:grid-cols-[1fr_1fr]">
+        <ScoreDirectionNote />
+        <CaveatCallout />
+      </div>
+
+      <section className="grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
+        <div className="border border-slate-200 bg-white p-5">
+          <h2 className="text-base font-semibold text-slate-950">
+            Dimension breakdown
+          </h2>
+          {hasCompleteDimensions ? (
+            <DimensionBreakdownPlot dimensions={record.dimensions} />
+          ) : (
+            <p className="mt-4 text-sm leading-6 text-slate-700">
+              Dimension scores are unavailable because this country-year is incomplete.
+            </p>
+          )}
+        </div>
+
+        <div className="border border-slate-200 bg-white p-5">
+          <h2 className="text-base font-semibold text-slate-950">
+            Score details
+          </h2>
+          <dl className="mt-4 grid gap-4">
+            {dimensions.map((dimension) => (
+              <div key={dimension} className="flex items-start justify-between gap-4 border-b border-slate-100 pb-3">
+                <dt className="text-sm text-slate-700">{dimensionLabels[dimension]}</dt>
+                <dd className="text-sm font-semibold text-slate-950">
+                  {formatScore(record.dimensions[dimension])}
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <div className="mt-5">
+            <h3 className="text-sm font-semibold text-slate-950">
+              Missing indicators
+            </h3>
+            <p className="mt-2 text-sm leading-6 text-slate-700">
+              {record.missing_indicators.length > 0
+                ? record.missing_indicators.map(formatIndicatorName).join(", ")
+                : "None reported in this sample record."}
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <ReleaseMetadataPanel releaseContext={releaseContext} />
+    </div>
+  );
+}
+</file>
+
+<file path="src/app/data/page.tsx">
+import { CaveatCallout } from "@/components/psii/CaveatCallout";
+import { ReleaseMetadataPanel } from "@/components/psii/ReleaseMetadataPanel";
+import { getReleaseContext } from "@/lib/psii/data";
+import { dimensionLabels, formatPercent } from "@/lib/psii/format";
+import type { DimensionKey } from "@/lib/psii/types";
+
+export default function DataPage() {
+  const releaseContext = getReleaseContext();
+  const { release, index, activeEntry } = releaseContext;
+
+  return (
+    <div className="mx-auto grid max-w-7xl gap-6 px-5 py-10 sm:px-6 lg:px-8">
+      <header className="max-w-4xl">
+        <p className="text-sm font-semibold uppercase text-teal-700">
+          Downloads and metadata
+        </p>
+        <h1 className="mt-3 text-3xl font-semibold text-slate-950">
+          PSII data release files
+        </h1>
+        <p className="mt-4 text-base leading-7 text-slate-700">
+          The Sprint 0 shell reads static JSON files from the public directory. There is no backend, database, or workbook dependency.
+        </p>
+      </header>
+
+      <div className="border-2 border-amber-400 bg-amber-100 p-5 text-amber-950">
+        <p className="text-sm font-bold uppercase">
+          Sample Data / Pipeline Test
+        </p>
+        <p className="mt-2 text-sm leading-6">
+          The currently indexed release is sample data only. Do not treat these files as a canonical PSII release.
+        </p>
+      </div>
+
+      <ReleaseMetadataPanel releaseContext={releaseContext} />
+      <CaveatCallout />
+
+      <section className="grid gap-4 md:grid-cols-2">
+        <a
+          href="/data/psii-release-index.json"
+          download
+          className="border border-slate-200 bg-white p-5 transition hover:border-slate-400"
+        >
+          <h2 className="text-base font-semibold text-slate-950">
+            Release index JSON
+          </h2>
+          <p className="mt-2 text-sm leading-6 text-slate-700">
+            Points the shell to the active sample release and exposes release status messaging.
+          </p>
+          <p className="mt-4 text-sm font-semibold text-teal-700">
+            public/data/psii-release-index.json
+          </p>
+        </a>
+
+        <a
+          href="/data/psii_core_v2_sample_release.json"
+          download
+          className="border border-slate-200 bg-white p-5 transition hover:border-slate-400"
+        >
+          <h2 className="text-base font-semibold text-slate-950">
+            Sample release JSON
+          </h2>
+          <p className="mt-2 text-sm leading-6 text-slate-700">
+            Contains sample country records, dimension weights, coverage, and methodology metadata.
+          </p>
+          <p className="mt-4 text-sm font-semibold text-teal-700">
+            public/data/psii_core_v2_sample_release.json
+          </p>
+        </a>
+      </section>
+
+      <section className="border border-slate-200 bg-white p-5">
+        <h2 className="text-base font-semibold text-slate-950">Release index status</h2>
+        <dl className="mt-4 grid gap-4 md:grid-cols-3">
+          <div>
+            <dt className="text-xs font-semibold uppercase text-slate-500">
+              Indexed release
+            </dt>
+            <dd className="mt-1 text-sm font-medium text-slate-900">
+              {index.current_canonical_release}
+            </dd>
+          </div>
+          <div>
+            <dt className="text-xs font-semibold uppercase text-slate-500">
+              Entry status
+            </dt>
+            <dd className="mt-1 text-sm font-medium text-slate-900">
+              {activeEntry?.status ?? "Not found"}
+            </dd>
+          </div>
+          <div>
+            <dt className="text-xs font-semibold uppercase text-slate-500">
+              Site status
+            </dt>
+            <dd className="mt-1 text-sm font-medium text-slate-900">
+              {index.status}
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <section className="border border-slate-200 bg-white p-5">
+        <h2 className="text-base font-semibold text-slate-950">Data dictionary</h2>
+        <dl className="mt-4 grid gap-4 md:grid-cols-2">
+          <div>
+            <dt className="text-sm font-semibold text-slate-950">Record key</dt>
+            <dd className="mt-1 text-sm leading-6 text-slate-700">
+              `iso3 + year`; country names are display labels only.
+            </dd>
+          </div>
+          <div>
+            <dt className="text-sm font-semibold text-slate-950">Score status</dt>
+            <dd className="mt-1 text-sm leading-6 text-slate-700">
+              Complete records can display scores. Incomplete records must keep unavailable scores null and list missing indicators.
+            </dd>
+          </div>
+          <div>
+            <dt className="text-sm font-semibold text-slate-950">Coverage</dt>
+            <dd className="mt-1 text-sm leading-6 text-slate-700">
+              {release.coverage.rows_complete} of {release.coverage.rows_total} rows complete ({formatPercent(release.coverage.coverage_ratio)}).
+            </dd>
+          </div>
+          <div>
+            <dt className="text-sm font-semibold text-slate-950">Score direction</dt>
+            <dd className="mt-1 text-sm leading-6 text-slate-700">
+              Higher scores mean more resilient and less structurally susceptible.
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <section className="border border-slate-200 bg-white p-5">
+        <h2 className="text-base font-semibold text-slate-950">Dimension weights</h2>
+        <dl className="mt-4 grid gap-4 md:grid-cols-3">
+          {(Object.keys(release.dimension_weights) as DimensionKey[]).map((dimension) => (
+            <div key={dimension} className="border border-slate-200 bg-slate-50 p-4">
+              <dt className="text-sm font-semibold text-slate-950">
+                {dimensionLabels[dimension]}
+              </dt>
+              <dd className="mt-2 text-2xl font-semibold text-teal-700">
+                {Math.round(release.dimension_weights[dimension] * 100)}%
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    </div>
+  );
+}
+</file>
+
+<file path="src/app/explorer/page.tsx">
+import Link from "next/link";
+import { CaveatCallout } from "@/components/psii/CaveatCallout";
+import { CompletenessBadge } from "@/components/psii/CompletenessBadge";
+import { ReleaseMetadataPanel } from "@/components/psii/ReleaseMetadataPanel";
+import { ScoreDirectionNote } from "@/components/psii/ScoreDirectionNote";
+import { getReleaseContext, getSortedRecords } from "@/lib/psii/data";
+import { dimensionLabels, formatIndicatorName, formatScore } from "@/lib/psii/format";
+import type { DimensionKey } from "@/lib/psii/types";
+
+const dimensions = ["governance", "economic", "information"] as DimensionKey[];
+
+export default function ExplorerPage() {
+  const releaseContext = getReleaseContext();
+  const records = getSortedRecords();
+
+  return (
+    <div className="mx-auto grid max-w-7xl gap-6 px-5 py-10 sm:px-6 lg:px-8">
+      <header className="max-w-4xl">
+        <p className="text-sm font-semibold uppercase text-teal-700">
+          Release-aware explorer
+        </p>
+        <h1 className="mt-3 text-3xl font-semibold text-slate-950">
+          PSII Core v2 comparison table
+        </h1>
+        <p className="mt-4 text-base leading-7 text-slate-700">
+          This table reads the active release index and displays the local sample release. It never imputes missing values and does not treat sample data as canonical.
+        </p>
+      </header>
+
+      <div className="grid gap-4 lg:grid-cols-[1fr_1fr]">
+        <ScoreDirectionNote />
+        <CaveatCallout />
+      </div>
+
+      <div className="border-2 border-amber-400 bg-amber-100 p-5 text-amber-950">
+        <p className="text-sm font-bold uppercase">
+          Sample Data / Pipeline Test
+        </p>
+        <p className="mt-2 text-sm leading-6">
+          Scores shown below come from the sample development release. They are displayed only to test the dashboard shell and must not be cited as canonical PSII scores.
+        </p>
+      </div>
+
+      <ReleaseMetadataPanel releaseContext={releaseContext} />
+
+      <section className="overflow-hidden border border-slate-200 bg-white">
+        <div className="border-b border-slate-200 px-5 py-4">
+          <h2 className="text-base font-semibold text-slate-950">Country records</h2>
+        </div>
+        <div className="overflow-x-auto">
+          <table className="min-w-full divide-y divide-slate-200 text-left text-sm">
+            <thead className="bg-slate-100 text-xs font-semibold uppercase text-slate-600">
+              <tr>
+                <th className="px-5 py-3">Country</th>
+                <th className="px-5 py-3">Year</th>
+                <th className="px-5 py-3">Overall</th>
+                {dimensions.map((dimension) => (
+                  <th key={dimension} className="px-5 py-3">
+                    {dimension}
+                  </th>
+                ))}
+                <th className="px-5 py-3">Completeness</th>
+                <th className="px-5 py-3">Missing indicators</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-200 bg-white">
+              {records.map((record) => (
+                <tr key={`${record.iso3}-${record.year}`}>
+                  <td className="whitespace-nowrap px-5 py-4 font-medium text-slate-950">
+                    <Link
+                      href={`/countries/${record.iso3.toLowerCase()}`}
+                      className="underline decoration-slate-300 underline-offset-4 hover:decoration-slate-900"
+                    >
+                      {record.country_name}
+                    </Link>
+                    <span className="ml-2 text-xs font-semibold text-slate-500">
+                      {record.iso3}
+                    </span>
+                  </td>
+                  <td className="whitespace-nowrap px-5 py-4 text-slate-700">
+                    {record.year}
+                  </td>
+                  <td className="whitespace-nowrap px-5 py-4 font-semibold text-slate-950">
+                    {formatScore(record.overall_score)}
+                  </td>
+                  {dimensions.map((dimension) => (
+                    <td key={dimension} className="whitespace-nowrap px-5 py-4 text-slate-700">
+                      <span className="sr-only">{dimensionLabels[dimension]} </span>
+                      {formatScore(record.dimensions[dimension])}
+                    </td>
+                  ))}
+                  <td className="whitespace-nowrap px-5 py-4">
+                    <CompletenessBadge status={record.score_status} />
+                  </td>
+                  <td className="min-w-56 px-5 py-4 text-slate-700">
+                    {record.missing_indicators.length > 0
+                      ? record.missing_indicators.map(formatIndicatorName).join(", ")
+                      : "None"}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  );
+}
+</file>
+
+<file path="src/app/methodology/page.tsx">
+import { CaveatCallout } from "@/components/psii/CaveatCallout";
+import { ScoreDirectionNote } from "@/components/psii/ScoreDirectionNote";
+import { VersionSeparationNotice } from "@/components/psii/VersionSeparationNotice";
+import { getReleaseContext } from "@/lib/psii/data";
+import { dimensionLabels } from "@/lib/psii/format";
+import type { DimensionKey } from "@/lib/psii/types";
+
+const dimensions = [
+  {
+    key: "governance",
+    indicators: [
+      "WGI Control of Corruption",
+      "WGI Rule of Law",
+      "WGI Regulatory Quality",
+      "WGI Government Effectiveness",
+      "WGI Voice and Accountability",
+      "V-Dem Egalitarian Democracy Index",
+      "V-Dem Political Corruption Index, inverted",
+      "Transparency International CPI",
+    ],
+  },
+  {
+    key: "economic",
+    indicators: [
+      "OECD FDI Regulatory Restrictiveness Index, inverted",
+      "UNCTAD export product concentration index, inverted",
+      "UNCTAD export market concentration index, inverted",
+      "UNCTAD import market concentration index, inverted",
+    ],
+  },
+  {
+    key: "information",
+    indicators: [
+      "V-Dem Freedom of Expression and Alternative Sources of Information",
+      "RSF Press Freedom Index",
+    ],
+  },
+] as Array<{ key: DimensionKey; indicators: string[] }>;
+
+export default function MethodologyPage() {
+  const { release } = getReleaseContext();
+
+  return (
+    <div className="mx-auto grid max-w-7xl gap-6 px-5 py-10 sm:px-6 lg:px-8">
+      <header className="max-w-4xl">
+        <p className="text-sm font-semibold uppercase text-teal-700">
+          Methodology
+        </p>
+        <h1 className="mt-3 text-3xl font-semibold text-slate-950">
+          Plain-English PSII Core v2 methodology
+        </h1>
+        <p className="mt-4 text-base leading-7 text-slate-700">
+          PSII Core v2 is an annual, versioned, cross-national structural index. It screens for conditions associated with resilience or susceptibility to undue private-sector influence in strategic and policy environments.
+        </p>
+      </header>
+
+      <div className="grid gap-4 lg:grid-cols-[1fr_1fr]">
+        <ScoreDirectionNote />
+        <CaveatCallout title="What the score does not claim" />
+      </div>
+
+      <VersionSeparationNotice />
+
+      <section className="border border-slate-200 bg-white p-5">
+        <h2 className="text-base font-semibold text-slate-950">Score formula</h2>
+        <p className="mt-3 text-sm leading-6 text-slate-700">
+          Each dimension is an arithmetic mean of normalized indicators. The overall Core v2 score applies theory-led weights:
+        </p>
+        <dl className="mt-5 grid gap-4 md:grid-cols-3">
+          {(Object.keys(release.dimension_weights) as DimensionKey[]).map((dimension) => (
+            <div key={dimension} className="border border-slate-200 bg-slate-50 p-4">
+              <dt className="text-sm font-semibold text-slate-950">
+                {dimensionLabels[dimension]}
+              </dt>
+              <dd className="mt-2 text-2xl font-semibold text-teal-700">
+                {Math.round(release.dimension_weights[dimension] * 100)}%
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <section className="grid gap-4 lg:grid-cols-3">
+        {dimensions.map((dimension) => (
+          <article key={dimension.key} className="border border-slate-200 bg-white p-5">
+            <h2 className="text-base font-semibold text-slate-950">
+              {dimensionLabels[dimension.key]}
+            </h2>
+            <ul className="mt-4 grid gap-3 text-sm leading-6 text-slate-700">
+              {dimension.indicators.map((indicator) => (
+                <li key={indicator} className="border-b border-slate-100 pb-3 last:border-0 last:pb-0">
+                  {indicator}
+                </li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </section>
+
+      <section className="border border-slate-200 bg-white p-5">
+        <h2 className="text-base font-semibold text-slate-950">
+          Release discipline
+        </h2>
+        <div className="mt-4 grid gap-4 text-sm leading-6 text-slate-700 md:grid-cols-2">
+          <p>
+            A canonical annual release requires all core indicators for the same reference year, one frozen source vintage per provider, and explicit release metadata.
+          </p>
+          <p>
+            No hidden imputation is allowed. If a country-year is missing any core indicator, its score status is incomplete and unavailable scores remain null.
+          </p>
+        </div>
+      </section>
+
+      <section className="border border-slate-300 bg-slate-100 p-5">
+        <h2 className="text-base font-semibold text-slate-950">
+          Public caveats that stay visible
+        </h2>
+        <ul className="mt-4 grid gap-3 text-sm leading-6 text-slate-700 md:grid-cols-2">
+          <li>Structural, not event-level: PSII does not prove who influenced whom.</li>
+          <li>Governance-heavy by design: the index is theory-led.</li>
+          <li>Authoritarian comparability remains imperfect, especially for information controls.</li>
+          <li>Provider edition revisions can change historical scores across releases.</li>
+          <li>Core v2 is revised and is not numerically identical to the published v1 chapter table.</li>
+          <li>No canonical 2025 release is present in this Sprint 0 shell.</li>
+        </ul>
+      </section>
+    </div>
+  );
+}
+</file>
+
+<file path="src/components/psii/CaveatCallout.tsx">
+type CaveatCalloutProps = {
+  title?: string;
+};
+
+export function CaveatCallout({ title = "Interpretation caveat" }: CaveatCalloutProps) {
+  return (
+    <aside className="border border-slate-300 bg-slate-100 p-5">
+      <h2 className="text-base font-semibold text-slate-950">{title}</h2>
+      <p className="mt-2 text-sm leading-6 text-slate-700">
+        PSII is a structural screening tool, not event-level proof. A lower score flags structural susceptibility; it does not prove that a company, oligarchic network, or foreign commercial actor influenced a specific decision or crisis.
+      </p>
+      <p className="mt-2 text-sm leading-6 text-slate-700">
+        Higher scores mean more resilient and less structurally susceptible. They do not imply immunity.
+      </p>
+    </aside>
+  );
+}
+</file>
+
+<file path="src/components/psii/CompletenessBadge.tsx">
+type CompletenessBadgeProps = {
+  status: string;
+};
+
+export function CompletenessBadge({ status }: CompletenessBadgeProps) {
+  const isComplete = status === "complete";
+
+  return (
+    <span
+      className={`inline-flex rounded-md px-2 py-1 text-xs font-semibold uppercase ${
+        isComplete
+          ? "bg-emerald-100 text-emerald-800"
+          : "bg-amber-100 text-amber-900"
+      }`}
+    >
+      {status}
+    </span>
+  );
+}
+</file>
+
+<file path="src/components/psii/DimensionBreakdownPlot.tsx">
+"use client";
+
+import { useEffect, useRef } from "react";
+import { dimensionLabels } from "@/lib/psii/format";
+import type { DimensionScores } from "@/lib/psii/types";
+
+type DimensionBreakdownPlotProps = {
+  dimensions: DimensionScores;
+};
+
+export function DimensionBreakdownPlot({ dimensions }: DimensionBreakdownPlotProps) {
+  const plotRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    const plotNode = plotRef.current;
+
+    if (!plotNode) {
+      return;
+    }
+
+    const labels = Object.keys(dimensions) as Array<keyof DimensionScores>;
+    const values = labels.map((key) => dimensions[key]);
+
+    import("plotly.js/dist/plotly-basic").then((module) => {
+      if (!active || !plotNode) {
+        return;
+      }
+
+      const Plotly = module.default;
+      Plotly.newPlot(
+        plotNode,
+        [
+          {
+            type: "bar",
+            orientation: "h",
+            x: values.map((value) => value ?? 0),
+            y: labels.map((key) => dimensionLabels[key]),
+            marker: { color: ["#0f766e", "#475569", "#2563eb"] },
+            hovertemplate: "%{y}<br>%{x:.3f}<extra></extra>",
+          },
+        ],
+        {
+          margin: { l: 190, r: 24, t: 12, b: 32 },
+          height: 260,
+          paper_bgcolor: "rgba(255,255,255,0)",
+          plot_bgcolor: "rgba(255,255,255,0)",
+          xaxis: {
+            range: [0, 1],
+            fixedrange: true,
+            tickformat: ".1f",
+            gridcolor: "#e2e8f0",
+          },
+          yaxis: {
+            fixedrange: true,
+            automargin: true,
+          },
+          font: {
+            family: "Arial, sans-serif",
+            color: "#0f172a",
+            size: 12,
+          },
+          showlegend: false,
+        },
+        {
+          displayModeBar: false,
+          responsive: true,
+        },
+      );
+    });
+
+    return () => {
+      active = false;
+      import("plotly.js/dist/plotly-basic").then((module) => {
+        if (plotNode) {
+          module.default.purge(plotNode);
+        }
+      });
+    };
+  }, [dimensions]);
+
+  return <div ref={plotRef} className="min-h-[260px] w-full" />;
+}
+</file>
+
+<file path="src/components/psii/ReleaseMetadataPanel.tsx">
+import { formatDate, formatPercent } from "@/lib/psii/format";
+import type { ReleaseContext } from "@/lib/psii/types";
+
+type ReleaseMetadataPanelProps = {
+  releaseContext: ReleaseContext;
+};
+
+export function ReleaseMetadataPanel({ releaseContext }: ReleaseMetadataPanelProps) {
+  const { release, activeEntry, index } = releaseContext;
+  const items = [
+    ["Release tag", release.release_tag],
+    ["Release status", activeEntry?.status ?? index.status],
+    ["Reference year", release.reference_year?.toString() ?? "Not set"],
+    ["Methodology", release.methodology_version],
+    ["Generated", formatDate(release.generated_at_utc)],
+    ["Coverage", formatPercent(release.coverage.coverage_ratio)],
+  ];
+
+  return (
+    <section className="border border-slate-200 bg-white p-5">
+      <h2 className="text-base font-semibold text-slate-950">Release metadata</h2>
+      <dl className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {items.map(([label, value]) => (
+          <div key={label}>
+            <dt className="text-xs font-semibold uppercase text-slate-500">
+              {label}
+            </dt>
+            <dd className="mt-1 text-sm font-medium text-slate-900">{value}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  );
+}
+</file>
+
+<file path="src/components/psii/SampleDataBanner.tsx">
+import type { ReleaseContext } from "@/lib/psii/types";
+
+type SampleDataBannerProps = {
+  releaseContext: ReleaseContext;
+};
+
+export function SampleDataBanner({ releaseContext }: SampleDataBannerProps) {
+  const label = releaseContext.isSample
+    ? "Sample Data / Pipeline Test"
+    : "Release Data";
+
+  return (
+    <section
+      aria-label={label}
+      className="border-b border-amber-300 bg-amber-100 text-amber-950"
+    >
+      <div className="mx-auto flex max-w-7xl flex-col gap-2 px-5 py-4 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
+        <div>
+          <p className="text-sm font-bold uppercase">{label}</p>
+          <p className="mt-1 max-w-4xl text-sm leading-6">
+            {releaseContext.index.message}
+          </p>
+        </div>
+        <div className="rounded-md border border-amber-400 bg-white/60 px-3 py-2 text-sm font-semibold">
+          Release tag: {releaseContext.release.release_tag}
+        </div>
+      </div>
+    </section>
+  );
+}
+</file>
+
+<file path="src/components/psii/ScoreDirectionNote.tsx">
+export function ScoreDirectionNote() {
+  return (
+    <div className="border border-teal-200 bg-teal-50 p-4 text-sm leading-6 text-teal-950">
+      <strong className="font-semibold">Score direction:</strong> higher = more resilient / less structurally susceptible. Scores are displayed to 3 decimals at most.
+    </div>
+  );
+}
+</file>
+
+<file path="src/components/psii/SiteShell.tsx">
+import Link from "next/link";
+import type { ReactNode } from "react";
+import type { ReleaseContext } from "@/lib/psii/types";
+import { SampleDataBanner } from "./SampleDataBanner";
+
+const navItems = [
+  { href: "/", label: "Overview" },
+  { href: "/explorer", label: "Explorer" },
+  { href: "/methodology", label: "Methodology" },
+  { href: "/data", label: "Data" },
+];
+
+type SiteShellProps = {
+  children: ReactNode;
+  releaseContext: ReleaseContext;
+};
+
+export function SiteShell({ children, releaseContext }: SiteShellProps) {
+  return (
+    <div className="min-h-screen">
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-slate-950 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+      >
+        Skip to content
+      </a>
+      <SampleDataBanner releaseContext={releaseContext} />
+      <header className="border-b border-slate-200 bg-white">
+        <div className="mx-auto flex max-w-7xl flex-col gap-4 px-5 py-5 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
+          <Link href="/" className="group inline-flex flex-col">
+            <span className="text-sm font-semibold uppercase text-slate-500">
+              PSII
+            </span>
+            <span className="text-xl font-semibold text-slate-950">
+              Public Sector Influence Index
+            </span>
+          </Link>
+          <nav aria-label="Primary navigation">
+            <ul className="flex flex-wrap gap-2 text-sm font-medium text-slate-700">
+              {navItems.map((item) => (
+                <li key={item.href}>
+                  <Link
+                    className="inline-flex rounded-md px-3 py-2 transition hover:bg-slate-100 hover:text-slate-950"
+                    href={item.href}
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
+      </header>
+      <main id="main">{children}</main>
+      <footer className="border-t border-slate-200 bg-white">
+        <div className="mx-auto flex max-w-7xl flex-col gap-3 px-5 py-8 text-sm text-slate-600 sm:px-6 lg:px-8">
+          <p className="font-medium text-slate-800">
+            PSII Core v2 is an annual structural index. PSII Published v1 remains archival.
+          </p>
+          <p>
+            Scores are resilience-oriented: higher means more resilient and less structurally susceptible. They do not prove actual influence events.
+          </p>
+        </div>
+      </footer>
+    </div>
+  );
+}
+</file>
+
+<file path="src/components/psii/VersionSeparationNotice.tsx">
+export function VersionSeparationNotice() {
+  return (
+    <section className="border border-slate-200 bg-white p-5">
+      <h2 className="text-base font-semibold text-slate-950">
+        Version separation
+      </h2>
+      <div className="mt-4 grid gap-4 md:grid-cols-2">
+        <div className="border-l-4 border-slate-400 pl-4">
+          <h3 className="text-sm font-semibold uppercase text-slate-600">
+            PSII Published v1
+          </h3>
+          <p className="mt-2 text-sm leading-6 text-slate-700">
+            The 2023 published edition is archival and tied to the original publication. It should not be merged into the annual Core v2 rankings.
+          </p>
+        </div>
+        <div className="border-l-4 border-teal-600 pl-4">
+          <h3 className="text-sm font-semibold uppercase text-teal-700">
+            PSII Core v2
+          </h3>
+          <p className="mt-2 text-sm leading-6 text-slate-700">
+            The annual structural index uses the revised v2 methodology. It is resilience-oriented and not numerically identical to the chapter table.
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}
+</file>
+
+<file path="src/lib/psii/data.ts">
+import releaseIndexJson from "../../../public/data/psii-release-index.json";
+import sampleReleaseJson from "../../../public/data/psii_core_v2_sample_release.json";
+import type { PsiiRecord, PsiiRelease, ReleaseContext, ReleaseIndex } from "./types";
+
+const releaseIndex = releaseIndexJson as ReleaseIndex;
+const sampleRelease = sampleReleaseJson as PsiiRelease;
+
+export function getReleaseContext(): ReleaseContext {
+  const activeEntry = releaseIndex.releases.find(
+    (release) => release.tag === releaseIndex.current_canonical_release,
+  );
+
+  return {
+    index: releaseIndex,
+    release: sampleRelease,
+    activeEntry,
+    isSample:
+      activeEntry?.status === "sample" ||
+      sampleRelease.release_tag === "sample-dev" ||
+      releaseIndex.status.includes("rebuild"),
+  };
+}
+
+export function getSortedRecords(): PsiiRecord[] {
+  return [...sampleRelease.records].sort((first, second) => {
+    if (first.overall_score === null && second.overall_score === null) {
+      return first.country_name.localeCompare(second.country_name);
+    }
+
+    if (first.overall_score === null) {
+      return 1;
+    }
+
+    if (second.overall_score === null) {
+      return -1;
+    }
+
+    return second.overall_score - first.overall_score;
+  });
+}
+
+export function getCountryRecord(iso3: string): PsiiRecord | undefined {
+  return sampleRelease.records.find(
+    (record) => record.iso3.toLowerCase() === iso3.toLowerCase(),
+  );
+}
+
+export function getCountryParams(): Array<{ iso3: string }> {
+  return sampleRelease.records.map((record) => ({
+    iso3: record.iso3.toLowerCase(),
+  }));
+}
+</file>
+
+<file path="src/lib/psii/format.ts">
+import type { DimensionKey } from "./types";
+
+export const dimensionLabels: Record<DimensionKey, string> = {
+  governance: "Governance & elite capture",
+  economic: "Economic structure & external dependence",
+  information: "Information environment & media independence",
+};
+
+export function formatScore(value: number | null): string {
+  if (value === null) {
+    return "Not scored";
+  }
+
+  return new Intl.NumberFormat("en-US", {
+    maximumFractionDigits: 3,
+    minimumFractionDigits: 0,
+  }).format(value);
+}
+
+export function formatPercent(value: number | null): string {
+  if (value === null) {
+    return "Not available";
+  }
+
+  return new Intl.NumberFormat("en-US", {
+    maximumFractionDigits: 1,
+    style: "percent",
+  }).format(value);
+}
+
+export function formatDate(value: string): string {
+  return new Intl.DateTimeFormat("en-US", {
+    dateStyle: "medium",
+    timeStyle: "short",
+    timeZone: "UTC",
+  }).format(new Date(value));
+}
+
+export function formatIndicatorName(value: string): string {
+  return value
+    .split("_")
+    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+    .join(" ");
+}
+</file>
+
+<file path="src/lib/psii/types.ts">
+export type ScoreDirection =
+  "higher_is_more_resilient_less_structurally_susceptible";
+
+export type ReleaseStatus = "sample" | "canonical" | "archival" | string;
+
+export type ReleaseIndexEntry = {
+  tag: string;
+  file: string;
+  status: ReleaseStatus;
+};
+
+export type ReleaseIndex = {
+  current_canonical_release: string;
+  releases: ReleaseIndexEntry[];
+  status: string;
+  message: string;
+};
+
+export type DimensionKey = "governance" | "economic" | "information";
+
+export type DimensionScores = Record<DimensionKey, number | null>;
+
+export type PsiiRecord = {
+  country_name: string;
+  iso3: string;
+  year: number;
+  score_status: "complete" | "incomplete" | string;
+  overall_score: number | null;
+  dimensions: DimensionScores;
+  missing_indicators: string[];
+};
+
+export type PsiiRelease = {
+  methodology_version: string;
+  score_direction: ScoreDirection;
+  release_tag: string;
+  reference_year: number | null;
+  generated_at_utc: string;
+  dimension_weights: Record<DimensionKey, number>;
+  coverage: {
+    rows_total: number;
+    rows_complete: number;
+    rows_incomplete: number;
+    coverage_ratio: number | null;
+  };
+  records: PsiiRecord[];
+};
+
+export type ReleaseContext = {
+  index: ReleaseIndex;
+  release: PsiiRelease;
+  activeEntry: ReleaseIndexEntry | undefined;
+  isSample: boolean;
+};
+</file>
+
+<file path="src/types/plotly-basic.d.ts">
+declare module "plotly.js/dist/plotly-basic" {
+  type PlotlyData = Record<string, unknown>;
+  type PlotlyLayout = Record<string, unknown>;
+  type PlotlyConfig = Record<string, unknown>;
+
+  const Plotly: {
+    newPlot: (
+      root: HTMLElement,
+      data: PlotlyData[],
+      layout?: PlotlyLayout,
+      config?: PlotlyConfig,
+    ) => Promise<unknown>;
+    purge: (root: HTMLElement) => void;
+  };
+
+  export default Plotly;
+}
+</file>
+
+<file path="config/psii_core_v2_scoring_config.json">
+{
+  "methodology_version": "PSII Core v2.0-draft",
+  "score_direction": "higher_is_more_resilient_less_structurally_susceptible",
+  "dimension_weights": {
+    "governance": 0.5,
+    "economic": 0.35,
+    "information": 0.15
+  },
+  "dimensions": {
+    "governance": [
+      "wgi_control_of_corruption",
+      "wgi_rule_of_law",
+      "wgi_regulatory_quality",
+      "wgi_government_effectiveness",
+      "wgi_voice_accountability",
+      "vdem_egalitarian_democracy",
+      "vdem_political_corruption",
+      "ti_cpi"
+    ],
+    "economic": [
+      "oecd_fdi_restrictiveness",
+      "unctad_export_product_concentration",
+      "unctad_export_market_concentration",
+      "unctad_import_market_concentration"
+    ],
+    "information": [
+      "vdem_freedom_expression",
+      "rsf_press_freedom"
+    ]
+  },
+  "indicators": {
+    "wgi_control_of_corruption": {
+      "transform": "scale_100",
+      "dimension": "governance",
+      "required": true,
+      "provider": "World Bank WGI"
+    },
+    "wgi_rule_of_law": {
+      "transform": "scale_100",
+      "dimension": "governance",
+      "required": true,
+      "provider": "World Bank WGI"
+    },
+    "wgi_regulatory_quality": {
+      "transform": "scale_100",
+      "dimension": "governance",
+      "required": true,
+      "provider": "World Bank WGI"
+    },
+    "wgi_government_effectiveness": {
+      "transform": "scale_100",
+      "dimension": "governance",
+      "required": true,
+      "provider": "World Bank WGI"
+    },
+    "wgi_voice_accountability": {
+      "transform": "scale_100",
+      "dimension": "governance",
+      "required": true,
+      "provider": "World Bank WGI"
+    },
+    "vdem_egalitarian_democracy": {
+      "transform": "pass_unit",
+      "dimension": "governance",
+      "required": true,
+      "provider": "V-Dem"
+    },
+    "vdem_political_corruption": {
+      "transform": "invert_unit",
+      "dimension": "governance",
+      "required": true,
+      "provider": "V-Dem"
+    },
+    "ti_cpi": {
+      "transform": "scale_100",
+      "dimension": "governance",
+      "required": true,
+      "provider": "Transparency International"
+    },
+    "oecd_fdi_restrictiveness": {
+      "transform": "invert_unit",
+      "dimension": "economic",
+      "required": true,
+      "provider": "OECD"
+    },
+    "unctad_export_product_concentration": {
+      "transform": "invert_unit",
+      "dimension": "economic",
+      "required": true,
+      "provider": "UNCTAD"
+    },
+    "unctad_export_market_concentration": {
+      "transform": "invert_unit",
+      "dimension": "economic",
+      "required": true,
+      "provider": "UNCTAD"
+    },
+    "unctad_import_market_concentration": {
+      "transform": "invert_unit",
+      "dimension": "economic",
+      "required": true,
+      "provider": "UNCTAD"
+    },
+    "vdem_freedom_expression": {
+      "transform": "pass_unit",
+      "dimension": "information",
+      "required": true,
+      "provider": "V-Dem"
+    },
+    "rsf_press_freedom": {
+      "transform": "scale_100",
+      "dimension": "information",
+      "required": true,
+      "provider": "RSF"
+    }
+  },
+  "required_key_columns": [
+    "country_name",
+    "iso3",
+    "year"
+  ],
+  "public_rounding_decimals": 6,
+  "completeness_policy": "no_hidden_imputation_complete_case_for_canonical_release"
+}
+</file>
+
+<file path="data/harmonized/psii_core_v2_sample_harmonized.csv">
+country_name,iso3,year,wgi_control_of_corruption,wgi_rule_of_law,wgi_regulatory_quality,wgi_government_effectiveness,wgi_voice_accountability,vdem_egalitarian_democracy,vdem_political_corruption,ti_cpi,oecd_fdi_restrictiveness,unctad_export_product_concentration,unctad_export_market_concentration,unctad_import_market_concentration,vdem_freedom_expression,rsf_press_freedom
+Philippines,PHL,2024,45,47,56,52,50,0.45,0.45,34,0.15,0.22,0.35,0.40,0.68,54
+Singapore,SGP,2024,95,90,95,92,45,0.55,0.10,83,0.05,0.35,0.10,0.15,0.40,48
+Japan,JPN,2024,90,88,85,86,85,0.75,0.08,73,0.10,0.18,0.20,0.25,0.86,75
+</file>
+
+<file path="data/processed/psii_core_v2_sample_scores.csv">
+country_name,iso3,year,score_status,overall_score,governance,economic,information,missing_indicators
+Japan,JPN,2024,complete,0.828125,0.8425,0.8175,0.805,
+Singapore,SGP,2024,complete,0.76225,0.80625,0.8375,0.44,
+Philippines,PHL,2024,complete,0.5835,0.48,0.72,0.61,
+</file>
+
+<file path="docs/psii_core_v2_methodology_charter 1.md">
+# PSII Core v2 Methodology Charter
+
+## 1. Product identity
+
+**PSII Core v2** is an annual, versioned, cross-national structural index of how resilient a country is to undue private-sector influence in strategic and policy environments.
+
+### Interpretation
+
+- **Higher score = more resilient / less structurally susceptible** to undue private-sector influence.
+- **Lower score = more structurally vulnerable** to elite capture, external commercial leverage, or manipulation of the information environment.
+
+### Not claimed
+
+PSII Core v2 is **not** a direct measure of how much influence any company, oligarchic network, or foreign commercial actor actually exercised in a specific crisis or year. It is a structural conditions index.
+
+## 2. Why v2 exists
+
+The chapter and workbook are suitable as the starting point for a research contribution, but they are not sufficient as a year-to-year public index without revision. The annual product therefore separates into:
+
+- **PSII-Published v1**: archival 2023 edition tied to the publication.
+- **PSII Core v2**: revised annual implementation for the site.
+
+This preserves the publication while allowing a more rigorous public series.
+
+## 3. Annual release rules
+
+### 3.1 Canonical release rule
+
+A public **canonical** PSII release is only published when all **core indicators** are available for the same reference year.
+
+- Example: `PSII Core v2 — Release 2026.1 (Reference year 2024)`.
+- No mixed-year composite is allowed in the canonical release.
+
+### 3.2 Provisional monitor rule
+
+If you later want a near-real-time monitor, it must be labeled **provisional** and may use mixed-year source data. It must never replace the canonical annual release.
+
+### 3.3 One source vintage per release
+
+Each public release must freeze one source edition or revision for each provider and recompute the full back-series in scope from those frozen inputs.
+
+This matters because several providers revise historical data.
+
+### 3.4 Missing-data rule
+
+- **No hidden imputation** in the canonical release.
+- A country-year with any missing core indicator receives:
+  - `score_status = incomplete`
+  - null overall score
+  - null dimension scores that cannot be computed fully
+  - an explicit list of missing indicators
+
+### 3.5 Country key rule
+
+Every row must use:
+
+- `country_name`
+- `iso3`
+- `year`
+
+Country names are display labels only. `iso3 + year` is the canonical record key.
+
+## 4. Indicator architecture
+
+Dimension weights preserve the chapter's theory-first emphasis while making the economic dimension annualizable.
+
+## 4.1 Governance & elite capture (50%)
+
+Equal-weighted average of the following normalized indicators:
+
+1. WGI Control of Corruption
+2. WGI Rule of Law
+3. WGI Regulatory Quality
+4. WGI Government Effectiveness
+5. WGI Voice and Accountability
+6. V-Dem Egalitarian Democracy Index
+7. V-Dem Political Corruption Index (inverted)
+8. Transparency International CPI
+
+### Governance normalization
+
+- WGI indicators: use the **WGI absolute 0-100 scale** from the current WGI revision, then divide by 100.
+- V-Dem egalitarian democracy: use the 0-1 index as provided.
+- V-Dem political corruption: invert the 0-1 index so higher means cleaner / more resilient.
+- TI CPI: divide by 100.
+
+## 4.2 Economic structure & external dependence (35%)
+
+The original EODB-based formulation is retired in Core v2.
+
+Equal-weighted average of the following normalized indicators:
+
+1. OECD FDI Regulatory Restrictiveness Index (inverted)
+2. UNCTAD export product concentration index (inverted)
+3. UNCTAD export market concentration index (inverted)
+4. UNCTAD import market concentration index (inverted)
+
+### Why this change
+
+This redesign keeps the spirit of the chapter's economic dimension while removing dependence on the discontinued Doing Business series and replacing it with annual, conceptually cleaner measures of:
+
+- openness to foreign investment,
+- concentration of export structure,
+- dependence on a narrow set of export markets, and
+- dependence on a narrow set of import suppliers.
+
+### Economic normalization
+
+- OECD FDIRRI: invert the 0-1 score.
+- UNCTAD concentration indices: invert the 0-1 score.
+
+### Context metric, not core score
+
+- World Bank `Trade (% of GDP)` is retained as a **contextual profile metric**, not part of the v2 core score.
+- B-READY is also retained as a **context metric / future candidate**, not a current core indicator, because coverage is still rolling out and does not yet align with the comparison universe.
+
+## 4.3 Information environment & media independence (15%)
+
+Equal-weighted average of:
+
+1. V-Dem Freedom of Expression and Alternative Sources of Information
+2. RSF Press Freedom Index
+
+### Information normalization
+
+- V-Dem freedom of expression: use the 0-1 index as provided.
+- RSF Press Freedom Index: divide the 0-100 score by 100.
+
+## 5. Score formula
+
+### 5.1 Dimension formula
+
+Each dimension is the arithmetic mean of its component indicators after normalization.
+
+### 5.2 Overall formula
+
+```text
+PSII Core v2 = 0.50 * Governance + 0.35 * Economic + 0.15 * Information
+```
+
+### 5.3 Precision rule
+
+- Internal calculations may use full floating-point precision.
+- Public exports should round to **6 decimal places**.
+
+## 6. Normalization principles
+
+PSII Core v2 avoids year-relative percentile scaling for the public score, because percentile-based transformations are harder to interpret across time.
+
+Preferred transformations:
+
+- provider-defined 0-100 scales -> divide by 100
+- provider-defined 0-1 scales -> use as-is
+- vulnerability-style 0-1 scales -> invert to resilience orientation
+
+## 7. Validation and publication requirements
+
+Every public release must ship with:
+
+1. methodology version
+2. release tag
+3. reference year
+4. source manifest with provider versions and access dates
+5. country coverage summary
+6. missing-data list
+7. robustness appendix
+
+### Minimum robustness appendix
+
+At minimum publish:
+
+- weight sensitivity checks
+- leave-one-indicator-out checks
+- rank stability for the featured comparison set
+- coverage and missingness summary
+
+## 8. Red-team caveats that must stay public
+
+1. **Structural, not event-level**: the score does not prove who influenced whom.
+2. **Governance-heavy by design**: the index is intentionally theory-led, not neutral with respect to liberal governance norms.
+3. **Authoritarian comparability remains imperfect**: information controls in authoritarian systems may be more state-driven than privately driven.
+4. **Edition sensitivity matters**: WGI, V-Dem, and other providers revise history, so scores can change across PSII releases even for past years.
+5. **Economic dimension is revised**: PSII Core v2 is not numerically identical to the chapter table and should not be presented as such.
+
+## 9. Recommended website labeling
+
+Use clear labels everywhere:
+
+- `PSII Published v1 (2023 archival)`
+- `PSII Core v2 (annual structural index)`
+
+For the map or comparison explorer, show:
+
+- score
+- dimension breakdown
+- completeness badge
+- methodology version
+- reference year
+- country note when coverage is incomplete or comparability is weaker
+</file>
+
+<file path="docs/psii_core_v2_qa_redteam_checklist.md">
+# PSII Core v2 QA + Red-Team Checklist
+
+Use this before every public release.
+
+## A. Release discipline
+
+- [ ] Freeze a release tag, e.g. `2026.1`.
+- [ ] Freeze a reference year, e.g. `2024`.
+- [ ] Freeze one source edition / revision per provider.
+- [ ] Record source URLs, access dates, and any provider notes about revisions.
+- [ ] Confirm that no mixed-year inputs entered the **canonical** release.
+
+## B. Data engineering QA
+
+- [ ] Confirm one row per `iso3 + year`.
+- [ ] Confirm country names are only display labels; `iso3` is canonical.
+- [ ] Run duplicate check.
+- [ ] Run missingness report by indicator and country-year.
+- [ ] Confirm that incomplete country-years have null scores and explicit missing-indicator lists.
+- [ ] Confirm no silent carry-forward values were used.
+- [ ] Confirm all normalized values are in the 0-1 range.
+
+## C. Construct QA
+
+- [ ] Verify score direction in all documentation: higher = more resilient / less structurally susceptible.
+- [ ] Verify that context metrics such as `trade_percent_gdp` are not accidentally included in the core score.
+- [ ] Verify that Dim2 uses the revised v2 indicators, not the legacy EODB formulation.
+- [ ] Verify that the website clearly distinguishes `PSII Published v1` from `PSII Core v2`.
+
+## D. Sensitivity and robustness
+
+- [ ] Run equal-weight sensitivity test across dimensions.
+- [ ] Run at least one alternative weighting scheme emphasizing each dimension.
+- [ ] Run leave-one-indicator-out tests.
+- [ ] Check whether featured-country rank ordering is stable under plausible weight changes.
+- [ ] Flag countries whose scores move materially under alternative weights.
+
+## E. Edition drift checks
+
+- [ ] Document whether the new release uses revised WGI history.
+- [ ] Document the V-Dem version used.
+- [ ] Document whether the OECD FDIRRI series changed or was refreshed.
+- [ ] Compare previous-release and current-release scores for the same past year and explain large deltas.
+
+## F. Red-team questions to ask before publishing
+
+### 1. Precision theater
+- [ ] Are we showing too many decimal places?
+- [ ] Does the UI imply certainty that the methodology cannot support?
+
+### 2. Causal overclaiming
+- [ ] Does any copy imply that a low score proves actual elite capture or foreign influence in that year?
+- [ ] Does any copy imply that a high score proves immunity?
+
+### 3. Regime comparability
+- [ ] Have we warned that information-environment comparisons can be less clean in authoritarian contexts because controls may be state-driven rather than privately driven?
+
+### 4. Coverage bias
+- [ ] Are map colors or rankings hiding the fact that some countries are excluded or incomplete?
+- [ ] Is the map only shown for a country universe that is sufficiently covered to avoid a misleading visual?
+
+### 5. Concept drift
+- [ ] Are users being told that PSII Core v2 is a revised methodology and not numerically identical to the chapter table?
+
+### 6. Source dependence
+- [ ] Could the score move substantially because a provider revised historical data rather than because the country changed?
+- [ ] If yes, is that disclosed in release notes?
+
+## G. Minimum public metadata to expose on the site
+
+- [ ] methodology version
+- [ ] release tag
+- [ ] reference year
+- [ ] score direction
+- [ ] completeness badge
+- [ ] indicator list
+- [ ] caveat paragraph
+</file>
+
+<file path="docs/psii_v2_next_actions.md">
+# PSII v2 Next Actions
+
+## Immediate goal
+
+Build **PSII Core v2 for 2023 and 2024** under one frozen methodology and one frozen set of source vintages.
+
+## Why 2024 is the current canonical target
+
+As of May 2026, the source stack is sufficient for a canonical 2024 release but not yet for a clean canonical 2025 release.
+
+## Execution order
+
+1. Download the official source files for the frozen v2 indicators.
+2. Build one harmonized country-year table for 2023 and 2024.
+3. Freeze a release manifest with source versions, access dates, and any provider notes on revisions.
+4. Run `psii_core_v2_pipeline.py` for 2023 and 2024.
+5. Run robustness checks.
+6. Publish `PSII Core v2 — Release 2026.1 (Reference year 2024)`.
+7. Keep `PSII Published v1 (2023 archival)` live as a separate product.
+
+## Practical website recommendation
+
+Do **not** launch with a choropleth-only experience.
+
+Launch with:
+
+- a ranked comparison view,
+- country cards,
+- dimension drilldowns,
+- completeness badges,
+- methodology and release metadata,
+- and a secondary map once coverage is broad enough.
+
+## What to defer
+
+- a canonical 2025 edition,
+- real-time monitoring,
+- any claim that the score measures realized influence events,
+- and any attempt to patch legacy 2023 workbook issues into an annual series.
+</file>
+
+<file path="plans/PSII_TASK_1_SOURCE_OF_TRUTH.md">
+# PSII Task 1 source of truth
+
+## Goal
+Build the PSII web and data-pipeline foundation with sample data only.
+
+## Preserve
+- PSII Published v1 remains archival.
+- PSII Core v2 is annual, structural, and resilience-oriented.
+- Higher score = more resilient / less structurally susceptible.
+- No hidden imputation.
+- No 2025 canonical release.
+
+## Do not do in Task 1
+- Do not publish canonical scores.
+- Do not use the old workbook as a production data source.
+- Do not build a choropleth-first product.
+- Do not imply the score proves actual influence events.
+
+## Build now
+- landing page
+- explorer page
+- country card page pattern
+- methodology page
+- downloads/data page
+- static JSON data loading
+- sample-data watermark
+</file>
+
+<file path="public/data/psii_core_v2_sample_release.json">
+{
+  "methodology_version": "PSII Core v2.0-draft",
+  "score_direction": "higher_is_more_resilient_less_structurally_susceptible",
+  "release_tag": "sample-dev",
+  "reference_year": 2024,
+  "generated_at_utc": "2026-05-04T20:22:44.387458+00:00",
+  "dimension_weights": {
+    "governance": 0.5,
+    "economic": 0.35,
+    "information": 0.15
+  },
+  "coverage": {
+    "rows_total": 3,
+    "rows_complete": 3,
+    "rows_incomplete": 0,
+    "coverage_ratio": 1.0
+  },
+  "records": [
+    {
+      "country_name": "Japan",
+      "iso3": "JPN",
+      "year": 2024,
+      "score_status": "complete",
+      "overall_score": 0.828125,
+      "dimensions": {
+        "governance": 0.8425,
+        "economic": 0.8175,
+        "information": 0.805
+      },
+      "missing_indicators": []
+    },
+    {
+      "country_name": "Singapore",
+      "iso3": "SGP",
+      "year": 2024,
+      "score_status": "complete",
+      "overall_score": 0.76225,
+      "dimensions": {
+        "governance": 0.80625,
+        "economic": 0.8375,
+        "information": 0.44
+      },
+      "missing_indicators": []
+    },
+    {
+      "country_name": "Philippines",
+      "iso3": "PHL",
+      "year": 2024,
+      "score_status": "complete",
+      "overall_score": 0.5835,
+      "dimensions": {
+        "governance": 0.48,
+        "economic": 0.72,
+        "information": 0.61
+      },
+      "missing_indicators": []
+    }
+  ]
+}
+</file>
+
+<file path="public/data/psii-release-index.json">
+{
+  "current_canonical_release": "sample-dev",
+  "releases": [
+    {
+      "tag": "sample-dev",
+      "file": "psii_core_v2_sample_release.json",
+      "status": "sample"
+    }
+  ],
+  "status": "methodology_rebuild_in_progress",
+  "message": "PSII Core v2 is being rebuilt. This dashboard currently displays clearly marked sample data for pipeline testing."
+}
+</file>
+
+<file path="public/file.svg">
+<svg fill="none" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path d="M14.5 13.5V5.41a1 1 0 0 0-.3-.7L9.8.29A1 1 0 0 0 9.08 0H1.5v13.5A2.5 2.5 0 0 0 4 16h8a2.5 2.5 0 0 0 2.5-2.5m-1.5 0v-7H8v-5H3v12a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1M9.5 5V2.12L12.38 5zM5.13 5h-.62v1.25h2.12V5zm-.62 3h7.12v1.25H4.5zm.62 3h-.62v1.25h7.12V11z" clip-rule="evenodd" fill="#666" fill-rule="evenodd"/></svg>
+</file>
+
+<file path="public/globe.svg">
+<svg fill="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><g clip-path="url(#a)"><path fill-rule="evenodd" clip-rule="evenodd" d="M10.27 14.1a6.5 6.5 0 0 0 3.67-3.45q-1.24.21-2.7.34-.31 1.83-.97 3.1M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16m.48-1.52a7 7 0 0 1-.96 0H7.5a4 4 0 0 1-.84-1.32q-.38-.89-.63-2.08a40 40 0 0 0 3.92 0q-.25 1.2-.63 2.08a4 4 0 0 1-.84 1.31zm2.94-4.76q1.66-.15 2.95-.43a7 7 0 0 0 0-2.58q-1.3-.27-2.95-.43a18 18 0 0 1 0 3.44m-1.27-3.54a17 17 0 0 1 0 3.64 39 39 0 0 1-4.3 0 17 17 0 0 1 0-3.64 39 39 0 0 1 4.3 0m1.1-1.17q1.45.13 2.69.34a6.5 6.5 0 0 0-3.67-3.44q.65 1.26.98 3.1M8.48 1.5l.01.02q.41.37.84 1.31.38.89.63 2.08a40 40 0 0 0-3.92 0q.25-1.2.63-2.08a4 4 0 0 1 .85-1.32 7 7 0 0 1 .96 0m-2.75.4a6.5 6.5 0 0 0-3.67 3.44 29 29 0 0 1 2.7-.34q.31-1.83.97-3.1M4.58 6.28q-1.66.16-2.95.43a7 7 0 0 0 0 2.58q1.3.27 2.95.43a18 18 0 0 1 0-3.44m.17 4.71q-1.45-.12-2.69-.34a6.5 6.5 0 0 0 3.67 3.44q-.65-1.27-.98-3.1" fill="#666"/></g><defs><clipPath id="a"><path fill="#fff" d="M0 0h16v16H0z"/></clipPath></defs></svg>
+</file>
+
+<file path="public/next.svg">
+<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 394 80"><path fill="#000" d="M262 0h68.5v12.7h-27.2v66.6h-13.6V12.7H262V0ZM149 0v12.7H94v20.4h44.3v12.6H94v21h55v12.6H80.5V0h68.7zm34.3 0h-17.8l63.8 79.4h17.9l-32-39.7 32-39.6h-17.9l-23 28.6-23-28.6zm18.3 56.7-9-11-27.1 33.7h17.8l18.3-22.7z"/><path fill="#000" d="M81 79.3 17 0H0v79.3h13.6V17l50.2 62.3H81Zm252.6-.4c-1 0-1.8-.4-2.5-1s-1.1-1.6-1.1-2.6.3-1.8 1-2.5 1.6-1 2.6-1 1.8.3 2.5 1a3.4 3.4 0 0 1 .6 4.3 3.7 3.7 0 0 1-3 1.8zm23.2-33.5h6v23.3c0 2.1-.4 4-1.3 5.5a9.1 9.1 0 0 1-3.8 3.5c-1.6.8-3.5 1.3-5.7 1.3-2 0-3.7-.4-5.3-1s-2.8-1.8-3.7-3.2c-.9-1.3-1.4-3-1.4-5h6c.1.8.3 1.6.7 2.2s1 1.2 1.6 1.5c.7.4 1.5.5 2.4.5 1 0 1.8-.2 2.4-.6a4 4 0 0 0 1.6-1.8c.3-.8.5-1.8.5-3V45.5zm30.9 9.1a4.4 4.4 0 0 0-2-3.3 7.5 7.5 0 0 0-4.3-1.1c-1.3 0-2.4.2-3.3.5-.9.4-1.6 1-2 1.6a3.5 3.5 0 0 0-.3 4c.3.5.7.9 1.3 1.2l1.8 1 2 .5 3.2.8c1.3.3 2.5.7 3.7 1.2a13 13 0 0 1 3.2 1.8 8.1 8.1 0 0 1 3 6.5c0 2-.5 3.7-1.5 5.1a10 10 0 0 1-4.4 3.5c-1.8.8-4.1 1.2-6.8 1.2-2.6 0-4.9-.4-6.8-1.2-2-.8-3.4-2-4.5-3.5a10 10 0 0 1-1.7-5.6h6a5 5 0 0 0 3.5 4.6c1 .4 2.2.6 3.4.6 1.3 0 2.5-.2 3.5-.6 1-.4 1.8-1 2.4-1.7a4 4 0 0 0 .8-2.4c0-.9-.2-1.6-.7-2.2a11 11 0 0 0-2.1-1.4l-3.2-1-3.8-1c-2.8-.7-5-1.7-6.6-3.2a7.2 7.2 0 0 1-2.4-5.7 8 8 0 0 1 1.7-5 10 10 0 0 1 4.3-3.5c2-.8 4-1.2 6.4-1.2 2.3 0 4.4.4 6.2 1.2 1.8.8 3.2 2 4.3 3.4 1 1.4 1.5 3 1.5 5h-5.8z"/></svg>
+</file>
+
+<file path="public/vercel.svg">
+<svg fill="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1155 1000"><path d="m577.3 0 577.4 1000H0z" fill="#fff"/></svg>
+</file>
+
+<file path="public/window.svg">
+<svg fill="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path fill-rule="evenodd" clip-rule="evenodd" d="M1.5 2.5h13v10a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1zM0 1h16v11.5a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 0 12.5zm3.75 4.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5M7 4.75a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0m1.75.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5" fill="#666"/></svg>
+</file>
+
+<file path="scripts/psii_core_v2_pipeline.py">
+#!/usr/bin/env python3
+"""Compute PSII Core v2 scores from a harmonized country-year indicator table.
+
+Input expectations
+------------------
+A single CSV in wide format with one row per country-year and at least these columns:
+
+    country_name, iso3, year,
+    wgi_control_of_corruption,
+    wgi_rule_of_law,
+    wgi_regulatory_quality,
+    wgi_government_effectiveness,
+    wgi_voice_accountability,
+    vdem_egalitarian_democracy,
+    vdem_political_corruption,
+    ti_cpi,
+    oecd_fdi_restrictiveness,
+    unctad_export_product_concentration,
+    unctad_export_market_concentration,
+    unctad_import_market_concentration,
+    vdem_freedom_expression,
+    rsf_press_freedom
+
+The script does not fetch raw source data and does not perform hidden imputation.
+For canonical public releases, country-years with missing core indicators are marked
+incomplete and receive null scores.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import math
+from dataclasses import dataclass
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any, Dict, List, Optional
+
+import pandas as pd
+
+
+class PSIICoreV2Error(RuntimeError):
+    """Raised for configuration or data validation errors."""
+
+
+@dataclass
+class RecordResult:
+    country_name: str
+    iso3: str
+    year: int
+    score_status: str
+    overall_score: Optional[float]
+    governance: Optional[float]
+    economic: Optional[float]
+    information: Optional[float]
+    missing_indicators: List[str]
+
+    def to_flat_dict(self, decimals: int) -> Dict[str, Any]:
+        def maybe_round(value: Optional[float]) -> Optional[float]:
+            if value is None:
+                return None
+            return round(value, decimals)
+
+        return {
+            "country_name": self.country_name,
+            "iso3": self.iso3,
+            "year": self.year,
+            "score_status": self.score_status,
+            "overall_score": maybe_round(self.overall_score),
+            "governance": maybe_round(self.governance),
+            "economic": maybe_round(self.economic),
+            "information": maybe_round(self.information),
+            "missing_indicators": ";".join(self.missing_indicators),
+        }
+
+    def to_json_dict(self, decimals: int) -> Dict[str, Any]:
+        def maybe_round(value: Optional[float]) -> Optional[float]:
+            if value is None:
+                return None
+            return round(value, decimals)
+
+        return {
+            "country_name": self.country_name,
+            "iso3": self.iso3,
+            "year": self.year,
+            "score_status": self.score_status,
+            "overall_score": maybe_round(self.overall_score),
+            "dimensions": {
+                "governance": maybe_round(self.governance),
+                "economic": maybe_round(self.economic),
+                "information": maybe_round(self.information),
+            },
+            "missing_indicators": self.missing_indicators,
+        }
+
+
+def load_json(path: Path) -> Dict[str, Any]:
+    with path.open("r", encoding="utf-8") as handle:
+        return json.load(handle)
+
+
+def normalize_value(raw: float, transform: str, indicator_name: str) -> float:
+    """Normalize a raw value to a resilience-oriented 0-1 scale."""
+    if raw is None or (isinstance(raw, float) and math.isnan(raw)):
+        raise PSIICoreV2Error(f"Cannot normalize missing value for {indicator_name}.")
+
+    if transform == "scale_100":
+        if raw < 0 or raw > 100:
+            raise PSIICoreV2Error(
+                f"{indicator_name} expects a 0-100 value but received {raw}."
+            )
+        return raw / 100.0
+
+    if transform == "pass_unit":
+        if raw < 0 or raw > 1:
+            raise PSIICoreV2Error(
+                f"{indicator_name} expects a 0-1 value but received {raw}."
+            )
+        return raw
+
+    if transform == "invert_unit":
+        if raw < 0 or raw > 1:
+            raise PSIICoreV2Error(
+                f"{indicator_name} expects a 0-1 value but received {raw}."
+            )
+        return 1.0 - raw
+
+    raise PSIICoreV2Error(f"Unsupported transform {transform!r} for {indicator_name}.")
+
+
+def validate_dataframe(df: pd.DataFrame, config: Dict[str, Any]) -> None:
+    required_columns = list(config["required_key_columns"])
+    required_columns.extend(config["indicators"].keys())
+
+    missing_columns = [column for column in required_columns if column not in df.columns]
+    if missing_columns:
+        raise PSIICoreV2Error(
+            "Input CSV is missing required columns: " + ", ".join(missing_columns)
+        )
+
+    dupes = df.duplicated(subset=["iso3", "year"], keep=False)
+    if dupes.any():
+        duplicate_rows = df.loc[dupes, ["country_name", "iso3", "year"]]
+        raise PSIICoreV2Error(
+            "Duplicate iso3-year rows detected:\n"
+            + duplicate_rows.to_string(index=False)
+        )
+
+    bad_iso3 = df["iso3"].astype(str).str.len() != 3
+    if bad_iso3.any():
+        rows = df.loc[bad_iso3, ["country_name", "iso3", "year"]]
+        raise PSIICoreV2Error(
+            "ISO3 codes must be exactly 3 characters:\n" + rows.to_string(index=False)
+        )
+
+
+def find_missing_indicators(row: pd.Series, indicator_names: List[str]) -> List[str]:
+    missing: List[str] = []
+    for name in indicator_names:
+        value = row[name]
+        if pd.isna(value):
+            missing.append(name)
+    return missing
+
+
+def compute_dimension(
+    row: pd.Series,
+    indicator_names: List[str],
+    indicator_specs: Dict[str, Dict[str, Any]],
+) -> float:
+    values: List[float] = []
+    for name in indicator_names:
+        raw = float(row[name])
+        transform = indicator_specs[name]["transform"]
+        normalized = normalize_value(raw, transform, name)
+        values.append(normalized)
+    return sum(values) / len(values)
+
+
+def compute_results(
+    df: pd.DataFrame,
+    config: Dict[str, Any],
+    reference_year: Optional[int],
+) -> List[RecordResult]:
+    indicator_specs = config["indicators"]
+    dimension_map = config["dimensions"]
+    weights = config["dimension_weights"]
+
+    all_indicator_names = list(indicator_specs.keys())
+    results: List[RecordResult] = []
+
+    if reference_year is not None:
+        df = df.loc[df["year"] == reference_year].copy()
+
+    df = df.sort_values(["year", "country_name"], ascending=[True, True]).copy()
+
+    for _, row in df.iterrows():
+        missing = find_missing_indicators(row, all_indicator_names)
+
+        if missing:
+            results.append(
+                RecordResult(
+                    country_name=str(row["country_name"]),
+                    iso3=str(row["iso3"]),
+                    year=int(row["year"]),
+                    score_status="incomplete",
+                    overall_score=None,
+                    governance=None,
+                    economic=None,
+                    information=None,
+                    missing_indicators=missing,
+                )
+            )
+            continue
+
+        governance = compute_dimension(row, dimension_map["governance"], indicator_specs)
+        economic = compute_dimension(row, dimension_map["economic"], indicator_specs)
+        information = compute_dimension(row, dimension_map["information"], indicator_specs)
+
+        overall = (
+            weights["governance"] * governance
+            + weights["economic"] * economic
+            + weights["information"] * information
+        )
+
+        results.append(
+            RecordResult(
+                country_name=str(row["country_name"]),
+                iso3=str(row["iso3"]),
+                year=int(row["year"]),
+                score_status="complete",
+                overall_score=overall,
+                governance=governance,
+                economic=economic,
+                information=information,
+                missing_indicators=[],
+            )
+        )
+
+    results.sort(
+        key=lambda item: (
+            item.score_status != "complete",
+            -(item.overall_score if item.overall_score is not None else -999.0),
+            item.country_name,
+        )
+    )
+    return results
+
+
+def build_output_payload(
+    results: List[RecordResult],
+    config: Dict[str, Any],
+    release_tag: str,
+    reference_year: Optional[int],
+) -> Dict[str, Any]:
+    decimals = int(config.get("public_rounding_decimals", 6))
+    total = len(results)
+    complete = sum(1 for result in results if result.score_status == "complete")
+    incomplete = total - complete
+
+    return {
+        "methodology_version": config["methodology_version"],
+        "score_direction": config["score_direction"],
+        "release_tag": release_tag,
+        "reference_year": reference_year,
+        "generated_at_utc": datetime.now(timezone.utc).isoformat(),
+        "dimension_weights": config["dimension_weights"],
+        "coverage": {
+            "rows_total": total,
+            "rows_complete": complete,
+            "rows_incomplete": incomplete,
+            "coverage_ratio": round((complete / total), 6) if total else None,
+        },
+        "records": [record.to_json_dict(decimals) for record in results],
+    }
+
+
+def write_outputs(
+    results: List[RecordResult],
+    config: Dict[str, Any],
+    output_json: Path,
+    output_csv: Optional[Path],
+    release_tag: str,
+    reference_year: Optional[int],
+) -> None:
+    decimals = int(config.get("public_rounding_decimals", 6))
+    payload = build_output_payload(results, config, release_tag, reference_year)
+
+    with output_json.open("w", encoding="utf-8") as handle:
+        json.dump(payload, handle, ensure_ascii=False, indent=2)
+
+    if output_csv is not None:
+        flat = pd.DataFrame([record.to_flat_dict(decimals) for record in results])
+        flat.to_csv(output_csv, index=False)
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description="Compute PSII Core v2 scores.")
+    parser.add_argument(
+        "--input",
+        required=True,
+        help="Path to a harmonized wide CSV with one row per country-year.",
+    )
+    parser.add_argument(
+        "--config",
+        required=True,
+        help="Path to the PSII Core v2 scoring configuration JSON.",
+    )
+    parser.add_argument(
+        "--output-json",
+        required=True,
+        help="Path to the JSON score export.",
+    )
+    parser.add_argument(
+        "--output-csv",
+        required=False,
+        default=None,
+        help="Optional path to a flat CSV score export.",
+    )
+    parser.add_argument(
+        "--reference-year",
+        type=int,
+        required=False,
+        default=None,
+        help="Optional year filter. If omitted, all years in the input are processed.",
+    )
+    parser.add_argument(
+        "--release-tag",
+        required=True,
+        help="Public release tag, for example 2026.1.",
+    )
+    return parser.parse_args()
+
+
+def main() -> None:
+    args = parse_args()
+
+    input_path = Path(args.input)
+    config_path = Path(args.config)
+    output_json = Path(args.output_json)
+    output_csv = Path(args.output_csv) if args.output_csv else None
+
+    config = load_json(config_path)
+    df = pd.read_csv(input_path)
+    validate_dataframe(df, config)
+    results = compute_results(df, config, args.reference_year)
+    write_outputs(results, config, output_json, output_csv, args.release_tag, args.reference_year)
+
+
+if __name__ == "__main__":
+    main()
+</file>
+
+<file path="src/app/globals.css">
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+</file>
+
+<file path="src/app/layout.tsx">
+import type { Metadata } from "next";
+import { Geist, Geist_Mono } from "next/font/google";
+import { SiteShell } from "@/components/psii/SiteShell";
+import { getReleaseContext } from "@/lib/psii/data";
+import "./globals.css";
+
+const geistSans = Geist({
+  variable: "--font-geist-sans",
+  subsets: ["latin"],
+});
+
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
+});
+
+export const metadata: Metadata = {
+  title: "PSII Dashboard",
+  description:
+    "Public shell for the PSII Core v2 annual structural resilience index.",
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html
+      lang="en"
+      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+    >
+      <body className="min-h-full bg-stone-50 text-slate-950">
+        <SiteShell releaseContext={getReleaseContext()}>{children}</SiteShell>
+      </body>
+    </html>
+  );
+}
+</file>
+
+<file path="src/app/page.tsx">
+import Link from "next/link";
+import { CaveatCallout } from "@/components/psii/CaveatCallout";
+import { ReleaseMetadataPanel } from "@/components/psii/ReleaseMetadataPanel";
+import { ScoreDirectionNote } from "@/components/psii/ScoreDirectionNote";
+import { VersionSeparationNotice } from "@/components/psii/VersionSeparationNotice";
+import { getReleaseContext } from "@/lib/psii/data";
+
+export default function Home() {
+  const releaseContext = getReleaseContext();
+
+  return (
+    <div className="bg-stone-50">
+      <section className="border-b border-slate-200 bg-white">
+        <div className="mx-auto grid max-w-7xl gap-10 px-5 py-16 sm:px-6 lg:grid-cols-[1.35fr_0.65fr] lg:px-8">
+          <div>
+            <p className="text-sm font-semibold uppercase text-teal-700">
+              PSII Core v2 public shell
+            </p>
+            <h1 className="mt-5 max-w-4xl text-4xl font-semibold text-slate-950 sm:text-5xl">
+              Annual structural screening for resilience to undue private-sector influence.
+            </h1>
+            <p className="mt-6 max-w-3xl text-lg leading-8 text-slate-700">
+              PSII Core v2 is designed as a policy and research dashboard for comparing structural conditions across countries. It is not a record of actual influence events.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link
+                href="/explorer"
+                className="inline-flex rounded-md bg-slate-950 px-5 py-3 text-sm font-semibold text-white transition hover:bg-slate-800"
+              >
+                Open explorer
+              </Link>
+              <Link
+                href="/methodology"
+                className="inline-flex rounded-md border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-slate-100"
+              >
+                Read methodology
+              </Link>
+            </div>
+          </div>
+          <div className="grid gap-4 self-start">
+            <ScoreDirectionNote />
+            <CaveatCallout />
+          </div>
+        </div>
+      </section>
+
+      <div className="mx-auto grid max-w-7xl gap-6 px-5 py-10 sm:px-6 lg:px-8">
+        <VersionSeparationNotice />
+        <ReleaseMetadataPanel releaseContext={releaseContext} />
+        <section className="grid gap-4 md:grid-cols-3">
+          {[
+            {
+              title: "Explorer-first",
+              body: "The first shell leads with a ranked comparison table, country cards, dimension drilldowns, and completeness status.",
+            },
+            {
+              title: "No choropleth-first view",
+              body: "A map is intentionally deferred until coverage is broad enough to avoid a misleading visual summary.",
+            },
+            {
+              title: "Sample-only release",
+              body: "The current JSON release is for pipeline testing. It is not a canonical public score release.",
+            },
+          ].map((item) => (
+            <article key={item.title} className="border border-slate-200 bg-white p-5">
+              <h2 className="text-base font-semibold text-slate-950">{item.title}</h2>
+              <p className="mt-3 text-sm leading-6 text-slate-700">{item.body}</p>
+            </article>
+          ))}
+        </section>
+      </div>
+    </div>
+  );
+}
+</file>
+
+<file path=".gitignore">
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files (can opt-in for committing if needed)
+.env*
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+</file>
+
+<file path="AGENTS.md">
+<!-- BEGIN:nextjs-agent-rules -->
+# This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` before writing any code. Heed deprecation notices.
+<!-- END:nextjs-agent-rules -->
+</file>
+
+<file path="CLAUDE.md">
+@AGENTS.md
+</file>
+
+<file path="eslint.config.mjs">
+import { defineConfig, globalIgnores } from "eslint/config";
+import nextVitals from "eslint-config-next/core-web-vitals";
+import nextTs from "eslint-config-next/typescript";
+
+const eslintConfig = defineConfig([
+  ...nextVitals,
+  ...nextTs,
+  // Override default ignores of eslint-config-next.
+  globalIgnores([
+    // Default ignores of eslint-config-next:
+    ".next/**",
+    "out/**",
+    "build/**",
+    "next-env.d.ts",
+  ]),
+]);
+
+export default eslintConfig;
+</file>
+
+<file path="next.config.ts">
+import type { NextConfig } from "next";
+
+const nextConfig: NextConfig = {
+  /* config options here */
+};
+
+export default nextConfig;
+</file>
+
+<file path="postcss.config.mjs">
+const config = {
+  plugins: {
+    "@tailwindcss/postcss": {},
+  },
+};
+
+export default config;
+</file>
+
+<file path="README.md">
+This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+
+## Getting Started
+
+First, run the development server:
+
+```bash
+npm run dev
+# or
+yarn dev
+# or
+pnpm dev
+# or
+bun dev
+```
+
+Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+
+You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+
+This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+
+## Learn More
+
+To learn more about Next.js, take a look at the following resources:
+
+- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
+- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+
+You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+
+## Deploy on Vercel
+
+The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+
+Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+</file>
+
+<file path="tsconfig.json">
+{
+  "compilerOptions": {
+    "target": "ES2017",
+    "lib": ["dom", "dom.iterable", "esnext"],
+    "allowJs": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "react-jsx",
+    "incremental": true,
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ],
+    "paths": {
+      "@/*": ["./src/*"]
+    }
+  },
+  "include": [
+    "next-env.d.ts",
+    "**/*.ts",
+    "**/*.tsx",
+    ".next/types/**/*.ts",
+    ".next/dev/types/**/*.ts",
+    "**/*.mts"
+  ],
+  "exclude": ["node_modules"]
+}
+</file>
+
+<file path="package.json">
+{
+  "name": "psii-dashboard",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint"
+  },
+  "dependencies": {
+    "next": "16.2.4",
+    "plotly.js": "^3.5.1",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "react-plotly.js": "^2.6.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.2.4",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  }
+}
+</file>
+
+</files>
