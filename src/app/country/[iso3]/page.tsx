@@ -5,7 +5,7 @@ import { CompletenessBadge } from "@/components/psii/CompletenessBadge";
 import { DimensionProgressBars } from "@/components/psii/DimensionProgressBars";
 import { NotCausalProof } from "@/components/psii/NotCausalProof";
 import { ReleaseMetadataPanel } from "@/components/psii/ReleaseMetadataPanel";
-import { RobustnessSection } from "@/components/psii/RobustnessSection";
+import { RobustnessSection } from "@/components/psii/RobustnessPanel";
 import { ScoreDirectionNote } from "@/components/psii/ScoreDirectionNote";
 import {
   getCountryParams,
