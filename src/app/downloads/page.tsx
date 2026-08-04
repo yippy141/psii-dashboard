@@ -5,164 +5,157 @@ import { getReleaseContext } from "@/lib/psii/data";
 import { dimensionLabels, formatPercent } from "@/lib/psii/format";
 import type { DimensionKey } from "@/lib/psii/types";
 
+export const metadata = {
+  title: "Downloads · Private Sector Influence Index",
+  description:
+    "Release index, display release, robustness sidecar, and the data dictionary for PSII Core v2.",
+};
+
+const files = [
+  {
+    href: "/data/psii-release-index.json",
+    title: "Release index",
+    path: "public/data/psii-release-index.json",
+    body: "Points the site at the release to display and records whether a canonical release exists.",
+  },
+  {
+    href: "/data/psii-core-v2-release-2026-1-2024-draft.json",
+    title: "Display release, JSON",
+    path: "public/data/psii-core-v2-release-2026-1-2024-draft.json",
+    body: "Country records, dimension weights, coverage, and release metadata for the displayed release.",
+  },
+  {
+    href: "/data/psii-core-v2-release-2026-1-2024-draft.csv",
+    title: "Display release, CSV",
+    path: "public/data/psii-core-v2-release-2026-1-2024-draft.csv",
+    body: "The same records as a flat table, for spreadsheet and R or Python use.",
+  },
+  {
+    href: "/data/psii-core-v2-release-2026-1-2024-robustness.json",
+    title: "Robustness sidecar",
+    path: "public/data/psii-core-v2-release-2026-1-2024-robustness.json",
+    body: "Alternative weightings and leave-one-indicator-out ranges. Every sensitivity figure shown on the site is read from this file.",
+  },
+];
+
 export default function DownloadsPage() {
   const releaseContext = getReleaseContext();
   const { release, index, displayEntry } = releaseContext;
 
   return (
-    <div className="mx-auto grid max-w-7xl gap-6 px-5 py-10 sm:px-6 lg:px-8">
-      <header className="max-w-4xl">
-        <p className="text-sm font-semibold uppercase text-teal-700">
+    <div className="mx-auto grid max-w-[75rem] gap-6 px-4 py-10 sm:px-6">
+      <header className="max-w-3xl">
+        <p className="eyebrow" style={{ color: "var(--oxblood)" }}>
           Downloads and metadata
         </p>
-        <h1 className="mt-3 text-3xl font-semibold text-slate-950">
-          Private Sector Influence Index data files
+        <h1 className="mt-3 font-serif text-[2.1rem] leading-[1.15] text-ink">
+          Data files
         </h1>
-        <p className="mt-4 text-base leading-7 text-slate-700">
-          The Sprint 0 shell reads static JSON files from the public directory. There is no backend, database, or workbook dependency.
+        <p className="mt-4 font-serif text-[1.05rem] leading-[1.65] text-ink-2">
+          The site reads static files from the public directory. There is no
+          backend, database, or workbook dependency, so every number on screen
+          traces to a file you can download here.
         </p>
       </header>
 
-      <div className="border-2 border-amber-400 bg-amber-100 p-5 text-amber-950">
-        <p className="text-sm font-bold uppercase">
-          Sample Data / Pipeline Test
-        </p>
-        <p className="mt-2 text-sm leading-6">
-          The displayed release is provisional draft data while no canonical release is selected. The app resolves this file through current_display_release in the release index.
-        </p>
-      </div>
-
       <ReleaseMetadataPanel releaseContext={releaseContext} />
 
-      <div className="grid gap-4 lg:grid-cols-[1fr_1fr]">
+      <div className="grid gap-4 lg:grid-cols-2">
         <NotCausalProof />
         <CaveatCallout />
       </div>
 
       <section className="grid gap-4 md:grid-cols-2">
-        <a
-          href="/data/psii-release-index.json"
-          download
-          className="border border-slate-200 bg-white p-5 transition hover:border-slate-400"
-        >
-          <h2 className="text-base font-semibold text-slate-950">
-            Release index JSON
-          </h2>
-          <p className="mt-2 text-sm leading-6 text-slate-700">
-            Points the shell to release status messaging and canonical-release selection.
-          </p>
-          <p className="mt-4 text-sm font-semibold text-teal-700">
-            public/data/psii-release-index.json
-          </p>
-        </a>
-
-        <a
-          href={`/data/${displayEntry.file}`}
-          download
-          className="border border-slate-200 bg-white p-5 transition hover:border-slate-400"
-        >
-          <h2 className="text-base font-semibold text-slate-950">
-            Display release JSON
-          </h2>
-          <p className="mt-2 text-sm leading-6 text-slate-700">
-            Contains the currently displayed country records, dimension weights, coverage, and methodology metadata.
-          </p>
-          <p className="mt-4 text-sm font-semibold text-teal-700">
-            public/data/{displayEntry.file}
-          </p>
-        </a>
+        {files.map((file) => (
+          <a
+            key={file.href}
+            href={file.href}
+            download
+            className="border border-rule bg-paper-2 p-5 transition-colors duration-150 hover:border-ink"
+          >
+            <h2 className="font-serif text-[1.05rem] leading-tight text-ink">
+              {file.title}
+            </h2>
+            <p className="mt-2 text-[12.5px] leading-relaxed text-ink-2">
+              {file.body}
+            </p>
+            <p className="mono mt-3 text-[10.5px] text-oxblood">{file.path}</p>
+          </a>
+        ))}
       </section>
 
-      <section className="border border-slate-200 bg-white p-5">
-        <h2 className="text-base font-semibold text-slate-950">
+      <section className="border border-rule bg-paper-2 p-5">
+        <h2 className="font-serif text-[1.05rem] leading-tight text-ink">
           Release index status
         </h2>
-        <dl className="mt-4 grid gap-4 md:grid-cols-3">
-          <div>
-            <dt className="text-xs font-semibold uppercase text-slate-500">
-              Canonical release
-            </dt>
-            <dd className="mt-1 text-sm font-medium text-slate-900">
-              {index.current_canonical_release ?? "None selected"}
-            </dd>
-          </div>
-          <div>
-            <dt className="text-xs font-semibold uppercase text-slate-500">
-              Display release
-            </dt>
-            <dd className="mt-1 text-sm font-medium text-slate-900">
-              {index.current_display_release}
-            </dd>
-          </div>
-          <div>
-            <dt className="text-xs font-semibold uppercase text-slate-500">
-              Displayed release status
-            </dt>
-            <dd className="mt-1 text-sm font-medium text-slate-900">
-              {releaseContext.isSample
+        <dl className="mt-4 grid gap-4 md:grid-cols-4">
+          {[
+            [
+              "Canonical release",
+              index.current_canonical_release ?? "None selected",
+            ],
+            ["Display release", index.current_display_release],
+            [
+              "Displayed status",
+              releaseContext.isSample
                 ? "Provisional sample / pipeline test"
-                : displayEntry.status}
-            </dd>
-          </div>
-          <div>
-            <dt className="text-xs font-semibold uppercase text-slate-500">
-              Site status
-            </dt>
-            <dd className="mt-1 text-sm font-medium text-slate-900">
-              {index.status}
-            </dd>
-          </div>
+                : displayEntry.status,
+            ],
+            ["Site status", index.status],
+          ].map(([label, value]) => (
+            <div key={label}>
+              <dt className="eyebrow">{label}</dt>
+              <dd className="mono mt-1 text-[12.5px] text-ink">{value}</dd>
+            </div>
+          ))}
         </dl>
       </section>
 
-      <section className="border border-slate-200 bg-white p-5">
-        <h2 className="text-base font-semibold text-slate-950">
+      <section className="border border-rule bg-paper-2 p-5">
+        <h2 className="font-serif text-[1.05rem] leading-tight text-ink">
           Data dictionary
         </h2>
         <dl className="mt-4 grid gap-4 md:grid-cols-2">
-          <div>
-            <dt className="text-sm font-semibold text-slate-950">Record key</dt>
-            <dd className="mt-1 text-sm leading-6 text-slate-700">
-              iso3 + year; country names are display labels only.
-            </dd>
-          </div>
-          <div>
-            <dt className="text-sm font-semibold text-slate-950">
-              Score status
-            </dt>
-            <dd className="mt-1 text-sm leading-6 text-slate-700">
-              Complete records can display scores. Incomplete records keep unavailable scores null and list missing indicators.
-            </dd>
-          </div>
-          <div>
-            <dt className="text-sm font-semibold text-slate-950">Coverage</dt>
-            <dd className="mt-1 text-sm leading-6 text-slate-700">
-              {release.coverage.rows_complete} of {release.coverage.rows_total} rows complete ({formatPercent(release.coverage.coverage_ratio)}).
-            </dd>
-          </div>
-          <div>
-            <dt className="text-sm font-semibold text-slate-950">
-              Score direction
-            </dt>
-            <dd className="mt-1 text-sm leading-6 text-slate-700">
-              Higher scores mean more resilient and less structurally susceptible.
-            </dd>
-          </div>
+          {[
+            [
+              "Record key",
+              "iso3 plus year. Country names are display labels only.",
+            ],
+            [
+              "Score status",
+              "Complete records can display scores. Incomplete records keep null scores and list their missing indicators.",
+            ],
+            [
+              "Coverage",
+              `${release.coverage.rows_complete} of ${release.coverage.rows_total} rows complete (${formatPercent(release.coverage.coverage_ratio)}).`,
+            ],
+            [
+              "Score direction",
+              "Higher means more resilient and less structurally susceptible.",
+            ],
+          ].map(([term, definition]) => (
+            <div key={term}>
+              <dt className="text-[12.5px] font-semibold text-ink">{term}</dt>
+              <dd className="mt-1 text-[12.5px] leading-relaxed text-ink-2">
+                {definition}
+              </dd>
+            </div>
+          ))}
         </dl>
       </section>
 
-      <section className="border border-slate-200 bg-white p-5">
-        <h2 className="text-base font-semibold text-slate-950">
+      <section className="border border-rule bg-paper-2 p-5">
+        <h2 className="font-serif text-[1.05rem] leading-tight text-ink">
           Dimension weights
         </h2>
         <dl className="mt-4 grid gap-4 md:grid-cols-3">
           {(Object.keys(release.dimension_weights) as DimensionKey[]).map(
             (dimension) => (
-              <div key={dimension} className="border border-slate-200 bg-slate-50 p-4">
-                <dt className="text-sm font-semibold text-slate-950">
+              <div key={dimension} className="border border-rule bg-paper p-4">
+                <dt className="text-[12.5px] font-medium text-ink">
                   {dimensionLabels[dimension]}
                 </dt>
-                <dd className="mt-2 text-2xl font-semibold text-teal-700">
+                <dd className="mono mt-1.5 text-[1.4rem] font-medium text-ink">
                   {Math.round(release.dimension_weights[dimension] * 100)}%
                 </dd>
               </div>
