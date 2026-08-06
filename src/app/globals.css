@@ -1,26 +1,222 @@
 @import "tailwindcss";
 
+/* ============================================================================
+   PSII design tokens.
+   Source of truth: CONSTITUTION section 3.3. Do not introduce colors outside
+   this set. Chart mark steps are derived from these hues (see --mark-*).
+   ========================================================================= */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Reading room (light, default for content pages) */
+  --paper: #f4f0e6;
+  --paper-2: #ece7d9;
+  --paper-3: #e3ddcb; /* sunken well: track backgrounds, table zebra */
+  --ink: #1e1a16;
+  --ink-2: #5a5249;
+  --ink-3: #6b6258; /* tertiary labels; doubles as de-emphasis mark */
+  --rule: #d8d1be;
+  --rule-2: #c4bca4; /* stronger hairline */
+
+  /* Signature accent: oxblood */
+  --oxblood: #7e2b22;
+  --oxblood-soft: #a6463b;
+
+  /* Depth accent: oceanic teal, sparing */
+  --tide: #356b66;
+  --sonar: #4fb3bf;
+
+  /* Deep water (header rail) */
+  --deep: #07100f;
+  --deep-2: #0c1a17;
+  --deep-ink: #edefea;
+  --deep-ink-2: #9db0a8;
+  --deep-rule: #1c2b27;
+
+  /* Evidence semantics */
+  --confidence-high: #2f5d4a;
+  --confidence-medium: #9a6b27;
+  --confidence-low: #6b6258;
+
+  /* ---- Chart marks ----------------------------------------------------
+     The constitution's warm palette cannot supply three CVD-safe categorical
+     hues: oxblood and ochre sit at only dE 10.1 under normal vision, below
+     the dE 15 floor. Dimensions are therefore encoded by position + label,
+     never by hue. Colour does two jobs only:
+       1. magnitude  -> a single oxblood hue (--mark)
+       2. emphasis   -> selected in oxblood, everything else in warm gray
+     The one place three abutting fills must be told apart (the weight-mix
+     bar) uses an ordinal ramp of a single hue, validated for monotone
+     lightness and adjacent dL. */
+  --mark: #7e2b22;
+  --mark-soft: #a6463b;
+  --mark-mute: #6b6258;
+
+  /* Ordinal ramp, one hue, dark -> light. Weight-mix segments only. */
+  --ramp-1: #7e2b22;
+  --ramp-2: #a6463b;
+  --ramp-3: #d1695b;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: Arial, Helvetica, sans-serif;
-  --font-mono: "Courier New", Courier, monospace;
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-paper-3: var(--paper-3);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-rule: var(--rule);
+  --color-rule-2: var(--rule-2);
+  --color-oxblood: var(--oxblood);
+  --color-oxblood-soft: var(--oxblood-soft);
+  --color-tide: var(--tide);
+  --color-deep: var(--deep);
+  --color-deep-2: var(--deep-2);
+  --color-deep-ink: var(--deep-ink);
+  --color-deep-ink-2: var(--deep-ink-2);
+  --color-deep-rule: var(--deep-rule);
+  --color-conf-high: var(--confidence-high);
+  --color-conf-medium: var(--confidence-medium);
+  --color-conf-low: var(--confidence-low);
+
+  --font-serif: var(--font-newsreader), Georgia, serif;
+  --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+
+  --radius-sm: 2px;
+  --radius-DEFAULT: 3px;
+  --radius-md: 4px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ============================================================================
+   Base
+   ========================================================================= */
+html {
+  color-scheme: light;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Evidence layer: anything from the machinery wears mono with tabular figures. */
+.num,
+.mono {
+  font-family: var(--font-plex-mono), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+/* Small uppercase label. Chrome register, never the voice. */
+.eyebrow {
+  font-family: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  font-size: 10.5px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--ink-3);
+}
+
+::selection {
+  background: color-mix(in srgb, var(--oxblood) 22%, transparent);
+}
+
+/* Focus is never removed; it is drawn in the accent. */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--oxblood);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--rule-2);
+  border: 3px solid var(--paper);
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ============================================================================
+   Instrument controls
+   ========================================================================= */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 20px;
+  background: transparent;
+  cursor: pointer;
+  margin: 0;
+}
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 3px;
+  background: var(--rule-2);
+}
+input[type="range"]::-moz-range-track {
+  height: 3px;
+  background: var(--rule-2);
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 4px;
+  height: 18px;
+  background: var(--ink);
+  border-radius: 1px;
+  margin-top: -7.5px;
+}
+input[type="range"]::-moz-range-thumb {
+  width: 4px;
+  height: 18px;
+  background: var(--ink);
+  border: none;
+  border-radius: 1px;
+}
+
+/* ============================================================================
+   Motion. Tidal and intentional. UI feedback 150-250ms, ease-out.
+   ========================================================================= */
+@keyframes psii-fade {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes psii-slide {
+  from {
+    opacity: 0;
+    transform: translateX(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.anim-fade {
+  animation: psii-fade 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.anim-slide {
+  animation: psii-slide 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-fade,
+  .anim-slide {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 1ms !important;
+  }
 }

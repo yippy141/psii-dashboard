@@ -10,71 +10,87 @@ export default function Home() {
   const releaseContext = getReleaseContext();
 
   return (
-    <div className="bg-stone-50">
-      <section className="border-b border-slate-200 bg-white">
-        <div className="mx-auto grid max-w-7xl gap-10 px-5 py-16 sm:px-6 lg:grid-cols-[1.35fr_0.65fr] lg:px-8">
+    <div>
+      <section className="border-b border-rule">
+        <div className="mx-auto grid max-w-[75rem] gap-10 px-4 py-14 sm:px-6 lg:grid-cols-[1.4fr_0.6fr]">
           <div>
-            <p className="text-sm font-semibold uppercase text-teal-700">
+            <p className="eyebrow" style={{ color: "var(--oxblood)" }}>
               Private Sector Influence Index
             </p>
-            <h1 className="mt-5 max-w-4xl text-4xl font-semibold text-slate-950 sm:text-5xl">
-              A high-trust research dashboard for structural resilience to undue private-sector influence.
+            <h1 className="mt-4 max-w-3xl font-serif text-[2.6rem] leading-[1.12] text-ink sm:text-[3.1rem]">
+              A structural read on how exposed a policy environment is to undue
+              private-sector influence.
             </h1>
-            <p className="mt-6 max-w-3xl text-lg leading-8 text-slate-700">
-              PSII Core v2 compares structural conditions across countries. It is an annual screening tool for policy and research, not a record of actual influence events.
+            <p className="mt-5 max-w-2xl font-serif text-[1.1rem] leading-[1.65] text-ink-2">
+              PSII Core v2 compares structural conditions across countries. It is
+              an annual screening tool for policy and research, not a record of
+              influence events.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-7 flex flex-wrap gap-3">
               <Link
                 href="/explorer"
-                className="inline-flex rounded-md bg-slate-950 px-5 py-3 text-sm font-semibold text-white transition hover:bg-slate-800"
+                className="mono inline-flex border border-ink bg-ink px-4 py-2.5 text-[11px] uppercase tracking-[0.1em] text-paper transition-colors duration-150 hover:bg-oxblood hover:border-oxblood"
               >
-                Open explorer
+                Open the explorer
               </Link>
               <Link
                 href="/methodology"
-                className="inline-flex rounded-md border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-slate-100"
+                className="mono inline-flex border border-rule-2 px-4 py-2.5 text-[11px] uppercase tracking-[0.1em] text-ink transition-colors duration-150 hover:border-ink"
               >
-                Read methodology
+                Read the methodology
               </Link>
             </div>
           </div>
-          <div className="grid gap-4 self-start">
+          <div className="grid gap-3 self-start">
             <ScoreDirectionNote />
             <NotCausalProof />
           </div>
         </div>
       </section>
 
-      <div className="mx-auto grid max-w-7xl gap-6 px-5 py-10 sm:px-6 lg:px-8">
-        <section className="border border-slate-200 bg-white p-5">
-          <h2 className="text-base font-semibold text-slate-950">
+      <div className="mx-auto grid max-w-[75rem] gap-6 px-4 py-10 sm:px-6">
+        <section className="border border-rule bg-paper-2 p-5">
+          <h2 className="font-serif text-[1.05rem] leading-tight text-ink">
             Research origin
           </h2>
-          <p className="mt-3 max-w-4xl text-sm leading-6 text-slate-700">
-            PSII originated in the creator&apos;s SAIS capstone and Philippines/South China Sea field research. The public dashboard translates that research question into a cautious annual structure: what conditions make policy environments more resilient, or more susceptible, to undue private-sector influence?
+          <p className="mt-2 max-w-4xl text-[13px] leading-relaxed text-ink-2">
+            PSII originated in the creator&apos;s SAIS capstone and
+            Philippines/South China Sea field research. The public dashboard
+            translates that research question into a cautious annual structure:
+            what conditions make policy environments more resilient, or more
+            susceptible, to undue private-sector influence?
           </p>
         </section>
+
         <VersionSeparationNotice />
         <CaveatCallout />
         <ReleaseMetadataPanel releaseContext={releaseContext} />
+
         <section className="grid gap-4 md:grid-cols-3">
           {[
             {
               title: "Explorer-first",
-              body: "The first shell leads with a ranked comparison table, country cards, dimension drilldowns, and completeness status.",
+              body: "The product leads with a ranked comparison, dimension drilldowns, published sensitivity ranges, and completeness status.",
             },
             {
               title: "No choropleth-first view",
-              body: "A map is intentionally deferred until coverage is broad enough to avoid a misleading visual summary.",
+              body: "A map is deliberately deferred until coverage is broad enough that colour would not imply a finding the data cannot carry.",
             },
             {
-              title: "Sample-only release",
-              body: "The current JSON release is for pipeline testing. It is not a canonical public score release.",
+              title: "Draft release only",
+              body: "The current JSON release is provisional. No canonical release is selected, and nothing here should be cited as a published PSII score.",
             },
           ].map((item) => (
-            <article key={item.title} className="border border-slate-200 bg-white p-5">
-              <h2 className="text-base font-semibold text-slate-950">{item.title}</h2>
-              <p className="mt-3 text-sm leading-6 text-slate-700">{item.body}</p>
+            <article
+              key={item.title}
+              className="border border-rule bg-paper-2 p-5"
+            >
+              <h2 className="font-serif text-[1.05rem] leading-tight text-ink">
+                {item.title}
+              </h2>
+              <p className="mt-2 text-[13px] leading-relaxed text-ink-2">
+                {item.body}
+              </p>
             </article>
           ))}
         </section>

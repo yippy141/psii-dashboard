@@ -15,33 +15,73 @@ type SiteShellProps = {
   releaseContext: ReleaseContext;
 };
 
+/* The dark rail is the "deep water" register from CONSTITUTION 3.1. It runs
+   across every page so the product reads as one instrument rather than a set
+   of documents with a dashboard bolted on. */
 export function SiteShell({ children, releaseContext }: SiteShellProps) {
   return (
-    <div className="min-h-screen">
+    <div className="flex min-h-screen flex-col">
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-slate-950 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-paper"
       >
         Skip to content
       </a>
-      <SampleDataBanner releaseContext={releaseContext} />
-      <header className="border-b border-slate-200 bg-white">
-        <div className="mx-auto flex max-w-7xl flex-col gap-4 px-5 py-5 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
-          <Link href="/" className="group inline-flex flex-col">
-            <span className="text-sm font-semibold uppercase text-slate-500">
-              PSII
-            </span>
-            <span className="text-xl font-semibold text-slate-950">
-              Private Sector Influence Index
+
+      <header className="border-b border-deep-rule bg-deep">
+        <div className="mx-auto flex max-w-[95rem] flex-col gap-3 px-4 py-3 sm:px-6 lg:flex-row lg:items-center lg:justify-between">
+          <Link href="/" className="group flex items-center gap-3">
+            <svg
+              width="26"
+              height="26"
+              viewBox="0 0 48 48"
+              aria-hidden
+              className="shrink-0"
+            >
+              <circle
+                cx="24"
+                cy="24"
+                r="22"
+                fill="none"
+                stroke="var(--tide)"
+                strokeWidth="2"
+              />
+              <circle
+                cx="24"
+                cy="24"
+                r="12"
+                fill="none"
+                stroke="var(--oxblood-soft)"
+                strokeWidth="2"
+              />
+              <circle cx="24" cy="24" r="3" fill="var(--deep-ink)" />
+              <line
+                x1="24"
+                y1="2"
+                x2="24"
+                y2="46"
+                stroke="var(--deep-ink-2)"
+                strokeWidth="1.25"
+              />
+            </svg>
+            <span className="leading-tight">
+              <span className="block font-serif text-[1.05rem] text-deep-ink">
+                Private Sector Influence Index
+              </span>
+              <span className="mono block text-[10px] uppercase tracking-[0.12em] text-deep-ink-2">
+                Core v2 · {releaseContext.release.release_tag} · ref year{" "}
+                {releaseContext.release.reference_year ?? "not set"}
+              </span>
             </span>
           </Link>
-          <nav aria-label="Primary navigation">
-            <ul className="flex flex-wrap gap-2 text-sm font-medium text-slate-700">
+
+          <nav aria-label="Primary">
+            <ul className="flex flex-wrap gap-1">
               {navItems.map((item) => (
                 <li key={item.href}>
                   <Link
-                    className="inline-flex rounded-md px-3 py-2 transition hover:bg-slate-100 hover:text-slate-950"
                     href={item.href}
+                    className="mono inline-flex px-2.5 py-2 text-[11px] uppercase tracking-[0.1em] text-deep-ink-2 transition-colors duration-150 hover:text-deep-ink"
                   >
                     {item.label}
                   </Link>
@@ -51,14 +91,23 @@ export function SiteShell({ children, releaseContext }: SiteShellProps) {
           </nav>
         </div>
       </header>
-      <main id="main">{children}</main>
-      <footer className="border-t border-slate-200 bg-white">
-        <div className="mx-auto flex max-w-7xl flex-col gap-3 px-5 py-8 text-sm text-slate-600 sm:px-6 lg:px-8">
-          <p className="font-medium text-slate-800">
-            PSII Core v2 is an annual structural index. PSII Published v1 remains archival.
+
+      <SampleDataBanner releaseContext={releaseContext} />
+
+      <main id="main" className="flex-1">
+        {children}
+      </main>
+
+      <footer className="border-t border-rule bg-paper-2">
+        <div className="mx-auto grid max-w-[95rem] gap-2 px-4 py-7 text-[12px] leading-relaxed text-ink-2 sm:px-6">
+          <p className="font-medium text-ink">
+            PSII Core v2 is an annual structural index. PSII Published v1 remains
+            archival and separate.
           </p>
           <p>
-            Scores are resilience-oriented: higher means more resilient and less structurally susceptible. They do not prove actual influence events.
+            Scores are resilience-oriented: higher means more resilient and less
+            structurally susceptible. They do not prove that any actor influenced
+            any specific decision.
           </p>
         </div>
       </footer>

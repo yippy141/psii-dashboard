@@ -17,6 +17,25 @@ export function formatScore(value: number | null): string {
   }).format(value);
 }
 
+/** Fixed-width score for tabular display. Columns only align if every cell
+    carries the same number of decimals, so this pads rather than trimming. */
+export function formatFixed(value: number | null, decimals = 3): string {
+  if (value === null || !Number.isFinite(value)) {
+    return "—";
+  }
+
+  return value.toFixed(decimals);
+}
+
+/** Signed rank movement, e.g. "+2" / "-1" / "·" for no change. */
+export function formatRankDelta(delta: number): string {
+  if (delta === 0) {
+    return "·";
+  }
+
+  return delta > 0 ? `+${delta}` : `${delta}`;
+}
+
 export function formatPercent(value: number | null): string {
   if (value === null) {
     return "Not available";

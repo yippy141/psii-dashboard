@@ -15,8 +15,8 @@ import {
 } from "@/lib/psii/data";
 import {
   dimensionLabels,
+  formatFixed,
   formatIndicatorName,
-  formatScore,
 } from "@/lib/psii/format";
 import type { DimensionKey } from "@/lib/psii/types";
 
@@ -45,33 +45,31 @@ export default async function CountryPage({ params }: CountryPageProps) {
   );
 
   return (
-    <div className="mx-auto grid max-w-7xl gap-6 px-5 py-10 sm:px-6 lg:px-8">
+    <div className="mx-auto grid max-w-[75rem] gap-6 px-4 py-10 sm:px-6">
       <Link
         href="/explorer"
-        className="text-sm font-semibold text-slate-600 underline decoration-slate-300 underline-offset-4 hover:text-slate-950 hover:decoration-slate-950"
+        className="mono text-[10.5px] uppercase tracking-[0.1em] text-ink-3 underline decoration-rule-2 underline-offset-4 transition-colors duration-150 hover:text-ink hover:decoration-ink"
       >
-        Back to explorer
+        Back to the explorer
       </Link>
 
-      <header className="border border-slate-200 bg-white p-6">
+      <header className="border border-rule bg-paper-2 p-6">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
           <div>
-            <p className="text-sm font-semibold uppercase text-teal-700">
+            <p className="eyebrow" style={{ color: "var(--oxblood)" }}>
               Country card
             </p>
-            <h1 className="mt-3 text-4xl font-semibold text-slate-950">
+            <h1 className="mt-2 font-serif text-[2.4rem] leading-[1.12] text-ink">
               {record.country_name}
             </h1>
-            <p className="mt-2 text-sm font-semibold uppercase text-slate-500">
-              {record.iso3} / Reference year {record.year}
+            <p className="mono mt-1.5 text-[11px] uppercase tracking-[0.12em] text-ink-3">
+              {record.iso3} · reference year {record.year}
             </p>
           </div>
-          <div className="min-w-48 border border-slate-200 bg-slate-50 p-4">
-            <p className="text-xs font-semibold uppercase text-slate-500">
-              Overall score
-            </p>
-            <p className="mt-2 text-4xl font-semibold text-slate-950">
-              {formatScore(record.overall_score)}
+          <div className="min-w-[12rem] border border-rule bg-paper p-4">
+            <p className="eyebrow">Overall score</p>
+            <p className="mono mt-1.5 text-[2.4rem] font-medium leading-none text-ink">
+              {formatFixed(record.overall_score)}
             </p>
             <div className="mt-3">
               <CompletenessBadge status={record.score_status} />
@@ -80,70 +78,61 @@ export default async function CountryPage({ params }: CountryPageProps) {
         </div>
       </header>
 
-      <div className="border-2 border-amber-400 bg-amber-100 p-5 text-amber-950">
-        <p className="text-sm font-bold uppercase">
-          Sample Data / Pipeline Test
-        </p>
-        <p className="mt-2 text-sm leading-6">
-          This country card uses provisional sample release data for interface testing. Do not cite this score as a canonical PSII result.
-        </p>
-      </div>
-
-      <div className="grid gap-4 lg:grid-cols-[1fr_1fr]">
+      <div className="grid gap-4 lg:grid-cols-2">
         <ScoreDirectionNote />
         <NotCausalProof />
       </div>
 
-      <section className="grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
-        <div className="border border-slate-200 bg-white p-5">
-          <h2 className="text-base font-semibold text-slate-950">
+      <section className="grid gap-5 lg:grid-cols-[1.2fr_0.8fr]">
+        <div className="border border-rule bg-paper-2 p-5">
+          <h2 className="font-serif text-[1.05rem] leading-tight text-ink">
             Dimension breakdown
           </h2>
-          <div className="mt-5">
+          <div className="mt-4">
             {hasCompleteDimensions ? (
               <DimensionProgressBars dimensions={record.dimensions} />
             ) : (
-              <p className="text-sm leading-6 text-slate-700">
-                Dimension scores are unavailable because this country-year is incomplete.
+              <p className="text-[13px] leading-relaxed text-ink-2">
+                Dimension scores are unavailable because this country-year is
+                incomplete.
               </p>
             )}
           </div>
         </div>
 
-        <div className="border border-slate-200 bg-white p-5">
-          <h2 className="text-base font-semibold text-slate-950">
+        <div className="border border-rule bg-paper-2 p-5">
+          <h2 className="font-serif text-[1.05rem] leading-tight text-ink">
             Score details
           </h2>
-          <dl className="mt-4 grid gap-4">
+          <dl className="mt-4 grid gap-3">
             {dimensions.map((dimension) => (
               <div
                 key={dimension}
-                className="flex items-start justify-between gap-4 border-b border-slate-100 pb-3"
+                className="flex items-start justify-between gap-4 border-b border-rule pb-2.5"
               >
-                <dt className="text-sm text-slate-700">
+                <dt className="text-[12.5px] leading-relaxed text-ink-2">
                   {dimensionLabels[dimension]}
                 </dt>
-                <dd className="text-sm font-semibold text-slate-950">
-                  {formatScore(record.dimensions[dimension])}
+                <dd className="mono shrink-0 text-[12.5px] font-medium text-ink">
+                  {formatFixed(record.dimensions[dimension])}
                 </dd>
               </div>
             ))}
           </dl>
-          <div className="mt-5">
-            <h3 className="text-sm font-semibold text-slate-950">
+          <div className="mt-4">
+            <h3 className="text-[12.5px] font-semibold text-ink">
               Missing indicators
             </h3>
-            <p className="mt-2 text-sm leading-6 text-slate-700">
+            <p className="mt-1.5 text-[12.5px] leading-relaxed text-ink-2">
               {record.missing_indicators.length > 0
                 ? record.missing_indicators.map(formatIndicatorName).join(", ")
-                : "None reported in this sample record."}
+                : "None. Every required indicator is present for this country-year."}
             </p>
           </div>
         </div>
       </section>
 
       <RobustnessSection robustnessRecord={robustnessRecord} />
-
       <CaveatCallout />
       <ReleaseMetadataPanel releaseContext={releaseContext} />
     </div>
